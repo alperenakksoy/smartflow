@@ -1,0 +1,260 @@
+complaint_id,company,transaction_id,transaction_date,transaction_amount,transaction_type,is_disputed_payment
+16732211,Resurgent Capital Services L.P.,TXN-16732211-1,2025-10-05,1000.0,payment,True
+7162548,"Bread Financial Holdings, Inc.",TXN-7162548-1,2026-04-21,2046.26,payment,True
+16152328,Resurgent Capital Services L.P.,TXN-16152328-1,2024-05-18,600.0,payment,True
+4106394,"Receivable Solutions, Inc.",TXN-4106394-1,2024-04-04,1657.58,payment,True
+5756181,The Law Offices of Mitchell D. Bluhm & Associates,TXN-5756181-1,2025-10-13,340.0,payment,True
+7549860,Experian Information Solutions Inc.,TXN-7549860-1,2025-05-19,43.0,payment,True
+1445097,Cottonwood Financial Ltd.,TXN-1445097-1,2026-01-14,1830.99,payment,True
+1445097,Cottonwood Financial Ltd.,TXN-1445097-2,2025-04-29,48.61,payment,False
+1445097,Cottonwood Financial Ltd.,TXN-1445097-3,2024-01-23,318.03,payment,False
+2985828,"National Credit Systems,Inc.",TXN-2985828-1,2025-09-25,2128.49,payment,True
+1430454,Frost-Arnett Company,TXN-1430454-1,2025-05-07,1171.37,payment,True
+12556127,"Slovin & Council Co., L.P.A.",TXN-12556127-1,2025-11-27,271.73,interest_charge,False
+12556127,"Slovin & Council Co., L.P.A.",TXN-12556127-2,2025-12-05,236.51,payment,False
+12556127,"Slovin & Council Co., L.P.A.",TXN-12556127-3,2024-08-04,347.2,interest_charge,False
+5947459,SYNCHRONY FINANCIAL,TXN-5947459-1,2024-02-17,164.57,payment,False
+3202065,"Commonwealth Financial Systems, Inc.",TXN-3202065-1,2024-08-01,390.0,payment,True
+3202065,"Commonwealth Financial Systems, Inc.",TXN-3202065-2,2025-02-06,80.01,interest_charge,False
+1811733,"Dynamic Recovery Solutions, LLC",TXN-1811733-1,2025-05-16,1639.98,payment,True
+1811733,"Dynamic Recovery Solutions, LLC",TXN-1811733-2,2025-10-09,498.69,interest_charge,False
+3549081,"ProCollect, Inc.",TXN-3549081-1,2025-03-15,302.24,adjustment,False
+3549081,"ProCollect, Inc.",TXN-3549081-2,2025-04-26,301.99,adjustment,False
+3549081,"ProCollect, Inc.",TXN-3549081-3,2024-11-26,133.19,fee,False
+3182601,"Receivables Performance Management, LLC",TXN-3182601-1,2024-03-25,310.0,payment,True
+3182601,"Receivables Performance Management, LLC",TXN-3182601-2,2024-08-03,176.69,payment,False
+6523234,"Credit Resolutions, LLC",TXN-6523234-1,2024-04-01,3600.0,payment,True
+6523234,"Credit Resolutions, LLC",TXN-6523234-2,2025-11-20,258.76,fee,False
+6523234,"Credit Resolutions, LLC",TXN-6523234-3,2024-08-19,156.24,interest_charge,False
+4369012,"Credit Management Control, Inc.",TXN-4369012-1,2024-09-15,3800.0,payment,True
+3288570,"National Credit Systems,Inc.",TXN-3288570-1,2026-03-23,128.03,fee,False
+3391060,Audit & Adjustment Co. Inc.,TXN-3391060-1,2024-07-15,242.89,interest_charge,False
+3083607,"Portfolio Recovery Associates, LLC",TXN-3083607-1,2024-07-25,192.98,adjustment,False
+3083607,"Portfolio Recovery Associates, LLC",TXN-3083607-2,2026-01-18,131.47,fee,False
+3083607,"Portfolio Recovery Associates, LLC",TXN-3083607-3,2025-06-09,20.31,interest_charge,False
+15906017,"I.C. System, Inc.",TXN-15906017-1,2026-04-19,71.21,payment,True
+8816792,"RentDebt Automated Collections, LLC",TXN-8816792-1,2024-11-15,259.03,payment,True
+1964123,"CCS Financial Services, Inc.",TXN-1964123-1,2025-03-06,183.61,adjustment,False
+1964123,"CCS Financial Services, Inc.",TXN-1964123-2,2025-01-28,433.28,fee,False
+1964123,"CCS Financial Services, Inc.",TXN-1964123-3,2024-07-01,330.19,fee,False
+7474420,Experian Information Solutions Inc.,TXN-7474420-1,2025-02-16,2411.75,payment,True
+7474420,Experian Information Solutions Inc.,TXN-7474420-2,2025-12-29,216.72,payment,False
+7474420,Experian Information Solutions Inc.,TXN-7474420-3,2025-02-02,132.41,fee,False
+5179955,"SUNRISE CREDIT SERVICES, INC",TXN-5179955-1,2026-02-15,2590.98,payment,True
+2731613,"Convergent Resources, Inc.",TXN-2731613-1,2025-01-14,200.0,payment,True
+2731613,"Convergent Resources, Inc.",TXN-2731613-2,2025-10-15,433.68,fee,False
+2857957,Ditech Financial LLC,TXN-2857957-1,2025-03-14,28.0,payment,True
+2857957,Ditech Financial LLC,TXN-2857957-2,2024-06-07,479.09,adjustment,False
+2208213,"Allied Collection Services, Inc. (Nevada)",TXN-2208213-1,2024-04-16,692.22,payment,True
+17121595,"Eastern Account Systems of Connecticut, Inc.",TXN-17121595-1,2026-03-24,500.0,payment,True
+3903842,"Ray Klein, Inc.",TXN-3903842-1,2025-09-23,286.33,payment,True
+3903842,"Ray Klein, Inc.",TXN-3903842-2,2025-04-03,68.74,interest_charge,False
+3903842,"Ray Klein, Inc.",TXN-3903842-3,2024-10-06,301.31,fee,False
+6883757,Holloway Credit Solutions,TXN-6883757-1,2025-10-24,170.0,payment,True
+6883757,Holloway Credit Solutions,TXN-6883757-2,2024-07-05,360.93,interest_charge,False
+16136597,World Acceptance Corporation,TXN-16136597-1,2025-02-06,2031.49,payment,True
+8121946,Linebarger Goggan Blair & Sampson LLP,TXN-8121946-1,2025-08-23,1710.83,payment,True
+8121946,Linebarger Goggan Blair & Sampson LLP,TXN-8121946-2,2026-01-06,467.3,fee,False
+8121946,Linebarger Goggan Blair & Sampson LLP,TXN-8121946-3,2025-09-13,191.07,interest_charge,False
+2181270,"National Collection Systems, Inc.",TXN-2181270-1,2024-07-07,1652.49,payment,True
+3996568,"LD Holdings Group, LLC",TXN-3996568-1,2026-01-23,933.17,payment,True
+3996568,"LD Holdings Group, LLC",TXN-3996568-2,2026-02-01,373.78,interest_charge,False
+6704054,SYNCHRONY FINANCIAL,TXN-6704054-1,2025-08-24,257.65,payment,False
+6704054,SYNCHRONY FINANCIAL,TXN-6704054-2,2024-01-06,34.89,adjustment,False
+6704054,SYNCHRONY FINANCIAL,TXN-6704054-3,2024-01-23,145.57,fee,False
+6016223,"CAINE & WEINER COMPANY, INC.",TXN-6016223-1,2024-05-29,440.0,payment,True
+6016223,"CAINE & WEINER COMPANY, INC.",TXN-6016223-2,2025-03-10,284.84,fee,False
+6016223,"CAINE & WEINER COMPANY, INC.",TXN-6016223-3,2026-03-05,473.07,interest_charge,False
+12058467,"Express Recovery Services, Inc.",TXN-12058467-1,2025-03-07,150.0,payment,True
+15887791,Resurgent Capital Services L.P.,TXN-15887791-1,2024-06-22,132.27,fee,False
+3108448,"EQUIFAX, INC.",TXN-3108448-1,2025-12-14,463.62,interest_charge,False
+3108448,"EQUIFAX, INC.",TXN-3108448-2,2025-12-06,488.34,interest_charge,False
+3108448,"EQUIFAX, INC.",TXN-3108448-3,2025-03-25,22.15,payment,False
+4075810,"CCS Financial Services, Inc.",TXN-4075810-1,2024-03-06,353.63,adjustment,False
+19349890,Resurgent Capital Services L.P.,TXN-19349890-1,2025-07-13,2582.85,payment,True
+19349890,Resurgent Capital Services L.P.,TXN-19349890-2,2024-02-01,399.72,interest_charge,False
+6119891,Frost-Arnett Company,TXN-6119891-1,2025-05-27,619.73,payment,True
+6119891,Frost-Arnett Company,TXN-6119891-2,2024-08-03,259.61,payment,False
+10437063,"Portfolio Recovery Associates, LLC",TXN-10437063-1,2026-01-30,390.26,payment,True
+9064599,CAPITAL ONE FINANCIAL CORPORATION,TXN-9064599-1,2024-12-14,66.67,interest_charge,False
+9064599,CAPITAL ONE FINANCIAL CORPORATION,TXN-9064599-2,2025-09-03,31.75,adjustment,False
+9064599,CAPITAL ONE FINANCIAL CORPORATION,TXN-9064599-3,2026-05-20,264.76,interest_charge,False
+15004947,"Eastern Account Systems of Connecticut, Inc.",TXN-15004947-1,2025-07-18,258.49,adjustment,False
+15004947,"Eastern Account Systems of Connecticut, Inc.",TXN-15004947-2,2025-06-21,207.18,payment,False
+15004947,"Eastern Account Systems of Connecticut, Inc.",TXN-15004947-3,2024-10-31,72.37,adjustment,False
+7123629,PNC Bank N.A.,TXN-7123629-1,2024-11-06,418.53,payment,False
+7123629,PNC Bank N.A.,TXN-7123629-2,2025-08-01,112.99,payment,False
+20067327,ENCORE CAPITAL GROUP INC.,TXN-20067327-1,2024-02-29,360.0,payment,True
+20067327,ENCORE CAPITAL GROUP INC.,TXN-20067327-2,2024-02-26,370.62,fee,False
+5142120,"Aspen National Financial, Inc.",TXN-5142120-1,2025-07-08,1917.18,payment,True
+5142120,"Aspen National Financial, Inc.",TXN-5142120-2,2025-10-03,405.22,interest_charge,False
+5142120,"Aspen National Financial, Inc.",TXN-5142120-3,2026-04-26,32.64,adjustment,False
+2095042,"The CBE Group, Inc.",TXN-2095042-1,2024-10-09,830.0,payment,True
+2095042,"The CBE Group, Inc.",TXN-2095042-2,2025-11-03,361.99,adjustment,False
+2095042,"The CBE Group, Inc.",TXN-2095042-3,2024-12-31,205.83,interest_charge,False
+1941175,"The CMI Group, Inc.",TXN-1941175-1,2025-10-09,96.18,adjustment,False
+1941175,"The CMI Group, Inc.",TXN-1941175-2,2026-03-31,283.13,fee,False
+4843310,Merchants' Credit Guide Company,TXN-4843310-1,2024-09-19,560.0,payment,True
+4843310,Merchants' Credit Guide Company,TXN-4843310-2,2025-07-01,475.52,adjustment,False
+4843310,Merchants' Credit Guide Company,TXN-4843310-3,2024-09-01,409.35,adjustment,False
+5766624,"ProCollect, Inc.",TXN-5766624-1,2025-01-20,89.0,payment,True
+5766624,"ProCollect, Inc.",TXN-5766624-2,2025-02-15,137.0,interest_charge,False
+5766624,"ProCollect, Inc.",TXN-5766624-3,2024-01-12,322.45,adjustment,False
+2050074,"Receivables Management Partners, LLC",TXN-2050074-1,2025-06-28,447.58,fee,False
+2050074,"Receivables Management Partners, LLC",TXN-2050074-2,2025-12-31,83.91,adjustment,False
+5261663,"NRA Group, LLC",TXN-5261663-1,2025-01-29,2133.94,payment,True
+5261663,"NRA Group, LLC",TXN-5261663-2,2025-03-22,40.51,adjustment,False
+5261663,"NRA Group, LLC",TXN-5261663-3,2025-04-18,453.37,fee,False
+4300164,ENCORE CAPITAL GROUP INC.,TXN-4300164-1,2025-05-26,50.0,payment,True
+3274473,ENCORE CAPITAL GROUP INC.,TXN-3274473-1,2025-10-08,200.0,payment,True
+3274473,ENCORE CAPITAL GROUP INC.,TXN-3274473-2,2025-01-07,117.52,adjustment,False
+3274473,ENCORE CAPITAL GROUP INC.,TXN-3274473-3,2025-01-09,24.22,payment,False
+6590841,"W&A Intermediate Co., LLC",TXN-6590841-1,2024-08-22,2404.52,payment,True
+3795557,"Bread Financial Holdings, Inc.",TXN-3795557-1,2024-08-01,2725.44,payment,True
+16076137,"National Credit Systems,Inc.",TXN-16076137-1,2025-10-17,2607.21,payment,True
+16076137,"National Credit Systems,Inc.",TXN-16076137-2,2025-02-10,170.15,adjustment,False
+2443837,Perfection Collection,TXN-2443837-1,2024-11-15,35.52,payment,False
+2443837,Perfection Collection,TXN-2443837-2,2025-10-04,328.57,fee,False
+2443837,Perfection Collection,TXN-2443837-3,2024-04-09,25.2,interest_charge,False
+1339084,DISCOVER BANK,TXN-1339084-1,2025-10-10,499.53,payment,True
+1339084,DISCOVER BANK,TXN-1339084-2,2025-01-30,352.74,payment,False
+1339084,DISCOVER BANK,TXN-1339084-3,2025-12-01,306.89,fee,False
+3016738,Agency of Credit Control,TXN-3016738-1,2024-10-09,533.11,payment,True
+3016738,Agency of Credit Control,TXN-3016738-2,2024-06-27,454.93,adjustment,False
+4187432,"Navient Solutions, LLC.",TXN-4187432-1,2024-06-07,2159.29,payment,True
+7862781,"Bread Financial Holdings, Inc.",TXN-7862781-1,2024-11-22,219.91,payment,False
+7862781,"Bread Financial Holdings, Inc.",TXN-7862781-2,2026-03-12,257.92,payment,False
+2272824,"Recovery One, LLC",TXN-2272824-1,2025-12-16,361.34,payment,True
+2272824,"Recovery One, LLC",TXN-2272824-2,2025-03-02,96.31,payment,False
+2272824,"Recovery One, LLC",TXN-2272824-3,2024-08-29,406.02,adjustment,False
+5998007,Frost-Arnett Company,TXN-5998007-1,2024-01-22,467.96,payment,False
+2479952,"Medical Data Systems, Inc.",TXN-2479952-1,2026-04-22,769.4,payment,True
+2479952,"Medical Data Systems, Inc.",TXN-2479952-2,2024-12-31,426.97,interest_charge,False
+7424487,FirstPoint Collection Resources,TXN-7424487-1,2025-08-12,1096.73,payment,True
+7424487,FirstPoint Collection Resources,TXN-7424487-2,2024-10-29,14.97,interest_charge,False
+7424487,FirstPoint Collection Resources,TXN-7424487-3,2026-02-23,128.26,adjustment,False
+3446929,"STERLING JEWELERS, INC.",TXN-3446929-1,2024-03-01,2286.59,payment,True
+3446929,"STERLING JEWELERS, INC.",TXN-3446929-2,2026-05-04,55.6,interest_charge,False
+6800187,"Portfolio Recovery Associates, LLC",TXN-6800187-1,2024-11-24,767.75,payment,True
+6800187,"Portfolio Recovery Associates, LLC",TXN-6800187-2,2025-06-03,218.5,payment,False
+6800187,"Portfolio Recovery Associates, LLC",TXN-6800187-3,2025-05-26,354.4,payment,False
+3162847,"URS Holding, LLC",TXN-3162847-1,2025-11-13,405.93,payment,True
+3162847,"URS Holding, LLC",TXN-3162847-2,2025-11-06,116.03,adjustment,False
+3162847,"URS Holding, LLC",TXN-3162847-3,2025-08-11,365.05,payment,False
+16933801,Resurgent Capital Services L.P.,TXN-16933801-1,2025-11-19,770.0,payment,True
+16933801,Resurgent Capital Services L.P.,TXN-16933801-2,2025-07-16,16.93,interest_charge,False
+6884178,T.S. Holdings,TXN-6884178-1,2024-04-11,85.0,payment,True
+6884178,T.S. Holdings,TXN-6884178-2,2025-01-04,60.27,fee,False
+6884178,T.S. Holdings,TXN-6884178-3,2024-10-11,149.33,adjustment,False
+8876214,"Blitt and Gaines, P.C.",TXN-8876214-1,2024-01-31,42.02,adjustment,False
+1548431,"EOS Holdings, Inc.",TXN-1548431-1,2026-02-23,580.0,payment,True
+1548431,"EOS Holdings, Inc.",TXN-1548431-2,2025-09-09,68.04,adjustment,False
+7855905,"Second Round Limited Partnership, Austin, TX Branch",TXN-7855905-1,2025-07-21,431.48,adjustment,False
+7855905,"Second Round Limited Partnership, Austin, TX Branch",TXN-7855905-2,2025-07-13,288.63,fee,False
+2494820,"GLA Collection Company, Inc.",TXN-2494820-1,2024-07-14,2233.26,payment,True
+2494820,"GLA Collection Company, Inc.",TXN-2494820-2,2026-02-27,86.96,interest_charge,False
+8413600,OneMain Finance Corporation,TXN-8413600-1,2025-07-27,511.77,payment,True
+8413600,OneMain Finance Corporation,TXN-8413600-2,2026-04-18,123.42,payment,False
+2996796,"Choice Recovery, Inc.",TXN-2996796-1,2024-03-06,16.0,payment,True
+2996796,"Choice Recovery, Inc.",TXN-2996796-2,2024-03-02,316.28,interest_charge,False
+4652091,"AmerAssist A/R Solutions, Inc.",TXN-4652091-1,2026-03-09,1656.46,payment,True
+3414260,Source Receivables Management LLC,TXN-3414260-1,2025-07-14,352.87,payment,False
+3414260,Source Receivables Management LLC,TXN-3414260-2,2024-12-25,274.59,adjustment,False
+3414260,Source Receivables Management LLC,TXN-3414260-3,2026-02-28,303.04,adjustment,False
+2315549,"Ideal Collection Services, Inc.",TXN-2315549-1,2026-04-30,1830.96,payment,True
+2315549,"Ideal Collection Services, Inc.",TXN-2315549-2,2024-03-29,339.42,payment,False
+2315549,"Ideal Collection Services, Inc.",TXN-2315549-3,2024-10-08,29.71,interest_charge,False
+5991810,"P.S.C., Inc",TXN-5991810-1,2024-08-09,1971.95,payment,True
+5991810,"P.S.C., Inc",TXN-5991810-2,2024-02-08,250.95,fee,False
+3837651,"HW Holding, Inc",TXN-3837651-1,2025-06-18,270.0,payment,True
+8784230,"Helvey & Associates, Inc., Warsaw, IN Branch",TXN-8784230-1,2025-02-10,53.15,payment,False
+1724574,TSC Accounts Receivable Solutions,TXN-1724574-1,2025-03-24,36.56,payment,False
+1724574,TSC Accounts Receivable Solutions,TXN-1724574-2,2024-08-22,380.66,adjustment,False
+4657391,"I.C. System, Inc.",TXN-4657391-1,2025-02-27,420.0,payment,True
+4657391,"I.C. System, Inc.",TXN-4657391-2,2024-06-05,247.51,fee,False
+14925154,ENCORE CAPITAL GROUP INC.,TXN-14925154-1,2024-11-02,209.92,interest_charge,False
+5117992,"Westlake Services, LLC",TXN-5117992-1,2024-05-18,153.01,payment,False
+5117992,"Westlake Services, LLC",TXN-5117992-2,2025-03-22,419.01,adjustment,False
+20131821,Resurgent Capital Services L.P.,TXN-20131821-1,2025-08-12,1181.58,payment,True
+15987831,AAA Collections,TXN-15987831-1,2024-05-08,156.29,adjustment,False
+15987831,AAA Collections,TXN-15987831-2,2025-12-20,228.81,adjustment,False
+18865827,"CCS Financial Services, Inc.",TXN-18865827-1,2024-06-06,2900.0,payment,True
+11851367,T.S. Holdings,TXN-11851367-1,2025-01-22,739.01,payment,True
+11851367,T.S. Holdings,TXN-11851367-2,2024-05-29,457.58,adjustment,False
+11851367,T.S. Holdings,TXN-11851367-3,2025-04-21,494.32,interest_charge,False
+7592547,"RentDebt Automated Collections, LLC",TXN-7592547-1,2026-02-08,1000.0,payment,True
+7592547,"RentDebt Automated Collections, LLC",TXN-7592547-2,2024-01-07,225.75,adjustment,False
+3039543,"STERLING JEWELERS, INC.",TXN-3039543-1,2024-03-12,484.91,payment,False
+3039543,"STERLING JEWELERS, INC.",TXN-3039543-2,2024-08-21,349.43,fee,False
+2424504,"Trident Asset Management, L.L.C.",TXN-2424504-1,2024-05-16,444.84,adjustment,False
+2424504,"Trident Asset Management, L.L.C.",TXN-2424504-2,2024-11-13,27.59,fee,False
+2424504,"Trident Asset Management, L.L.C.",TXN-2424504-3,2025-09-23,319.27,payment,False
+3025894,"I.C. System, Inc.",TXN-3025894-1,2025-12-02,350.06,fee,False
+3025894,"I.C. System, Inc.",TXN-3025894-2,2026-04-04,168.94,fee,False
+11100260,FISERV FINXACT CORE,TXN-11100260-1,2025-11-23,479.43,payment,True
+12148856,"COLLECTIONS USA, INC.",TXN-12148856-1,2025-09-26,1878.15,payment,True
+4721193,"Nationwide Credit & Collection, Inc.",TXN-4721193-1,2025-07-31,40.0,payment,True
+4721193,"Nationwide Credit & Collection, Inc.",TXN-4721193-2,2024-06-27,277.83,fee,False
+13912453,DigniFi,TXN-13912453-1,2025-09-07,1069.42,payment,True
+13912453,DigniFi,TXN-13912453-2,2025-02-08,424.2,interest_charge,False
+13912453,DigniFi,TXN-13912453-3,2025-04-23,428.13,fee,False
+6527838,"W&A Intermediate Co., LLC",TXN-6527838-1,2026-05-13,287.31,fee,False
+6527838,"W&A Intermediate Co., LLC",TXN-6527838-2,2024-09-08,375.13,payment,False
+10075465,"W&A Intermediate Co., LLC",TXN-10075465-1,2025-09-07,728.85,payment,True
+10075465,"W&A Intermediate Co., LLC",TXN-10075465-2,2024-06-26,380.23,interest_charge,False
+10075465,"W&A Intermediate Co., LLC",TXN-10075465-3,2024-08-16,57.61,fee,False
+5238359,"Paypal Holdings, Inc",TXN-5238359-1,2025-06-21,376.27,interest_charge,False
+5238359,"Paypal Holdings, Inc",TXN-5238359-2,2025-10-28,74.76,payment,False
+2742833,"CITIBANK, N.A.",TXN-2742833-1,2024-02-16,154.62,payment,False
+2742833,"CITIBANK, N.A.",TXN-2742833-2,2024-02-18,66.43,fee,False
+16128745,"Alliance One, Inc.",TXN-16128745-1,2025-05-12,85.0,payment,True
+16128745,"Alliance One, Inc.",TXN-16128745-2,2026-02-18,397.43,fee,False
+16128745,"Alliance One, Inc.",TXN-16128745-3,2025-08-24,272.92,adjustment,False
+9713814,DISCOVER BANK,TXN-9713814-1,2024-06-29,2259.58,payment,True
+6026591,"CCS Financial Services, Inc.",TXN-6026591-1,2024-07-27,40.98,adjustment,False
+4532432,Experian Information Solutions Inc.,TXN-4532432-1,2025-07-14,941.46,payment,True
+2820505,"PMAB,LLC",TXN-2820505-1,2024-07-04,475.2,adjustment,False
+2820505,"PMAB,LLC",TXN-2820505-2,2024-09-27,373.71,interest_charge,False
+4576893,Consumer Adjustment Company Incorporated,TXN-4576893-1,2026-04-18,1982.02,payment,True
+4576893,Consumer Adjustment Company Incorporated,TXN-4576893-2,2024-06-14,191.56,adjustment,False
+19338563,Resurgent Capital Services L.P.,TXN-19338563-1,2024-07-30,746.53,payment,True
+19338563,Resurgent Capital Services L.P.,TXN-19338563-2,2025-05-19,39.67,payment,False
+19338563,Resurgent Capital Services L.P.,TXN-19338563-3,2025-11-08,484.42,adjustment,False
+1637480,Optima Recovery Services LLC.,TXN-1637480-1,2026-01-13,395.62,interest_charge,False
+1592978,ERC,TXN-1592978-1,2026-05-19,145.86,interest_charge,False
+1592978,ERC,TXN-1592978-2,2026-01-08,274.71,interest_charge,False
+1592978,ERC,TXN-1592978-3,2026-01-29,333.92,fee,False
+3300960,TD BANK US HOLDING COMPANY,TXN-3300960-1,2025-11-24,390.0,payment,True
+18059501,"NRA Group, LLC",TXN-18059501-1,2025-02-16,2238.07,payment,True
+18059501,"NRA Group, LLC",TXN-18059501-2,2024-03-16,187.4,fee,False
+5544039,"BANK OF AMERICA, NATIONAL ASSOCIATION",TXN-5544039-1,2025-02-06,703.57,payment,True
+5544039,"BANK OF AMERICA, NATIONAL ASSOCIATION",TXN-5544039-2,2024-08-01,482.37,fee,False
+13554183,Sezzle Inc.,TXN-13554183-1,2025-02-21,2549.53,payment,True
+13554183,Sezzle Inc.,TXN-13554183-2,2026-03-07,450.64,payment,False
+13554183,Sezzle Inc.,TXN-13554183-3,2024-09-06,82.68,interest_charge,False
+9804090,"Law Office of Brett M. Borland, P.C.",TXN-9804090-1,2025-07-24,1776.83,payment,True
+9804090,"Law Office of Brett M. Borland, P.C.",TXN-9804090-2,2025-02-11,257.72,adjustment,False
+9804090,"Law Office of Brett M. Borland, P.C.",TXN-9804090-3,2026-02-09,398.62,fee,False
+5348917,Santander Consumer USA Holdings Inc.,TXN-5348917-1,2025-02-13,445.16,adjustment,False
+5348917,Santander Consumer USA Holdings Inc.,TXN-5348917-2,2025-06-08,415.44,adjustment,False
+3210085,"FAIR COLLECTIONS & OUTSOURCING, INC.",TXN-3210085-1,2025-12-16,330.5,payment,True
+3210085,"FAIR COLLECTIONS & OUTSOURCING, INC.",TXN-3210085-2,2024-06-17,462.26,fee,False
+1650292,ENCORE CAPITAL GROUP INC.,TXN-1650292-1,2024-10-29,39.39,payment,False
+19786839,CL Holdings LLC,TXN-19786839-1,2026-03-30,390.0,payment,True
+19786839,CL Holdings LLC,TXN-19786839-2,2025-07-31,304.2,payment,False
+19786839,CL Holdings LLC,TXN-19786839-3,2026-02-04,293.18,interest_charge,False
+2764277,"NRA Group, LLC",TXN-2764277-1,2026-01-24,711.52,payment,True
+2764277,"NRA Group, LLC",TXN-2764277-2,2024-04-01,146.5,interest_charge,False
+14256165,CONTRACT CALLERS INC,TXN-14256165-1,2024-07-17,416.44,payment,False
+14256165,CONTRACT CALLERS INC,TXN-14256165-2,2026-04-22,98.4,payment,False
+14256165,CONTRACT CALLERS INC,TXN-14256165-3,2025-06-08,182.0,interest_charge,False
+8758321,"W&A Intermediate Co., LLC",TXN-8758321-1,2024-04-17,1720.65,payment,True
+2646382,SYNCHRONY FINANCIAL,TXN-2646382-1,2025-05-08,970.0,payment,True
+4249450,"Portfolio Recovery Associates, LLC",TXN-4249450-1,2025-12-11,2341.67,payment,True
+3849149,Consumer Adjustment Company Incorporated,TXN-3849149-1,2024-07-13,1200.0,payment,True
+3849149,Consumer Adjustment Company Incorporated,TXN-3849149-2,2025-03-13,247.97,adjustment,False
+5147210,AFNI INC.,TXN-5147210-1,2026-01-28,148.79,adjustment,False
+5147210,AFNI INC.,TXN-5147210-2,2024-11-28,336.89,fee,False
+2856794,"Navient Solutions, LLC.",TXN-2856794-1,2025-06-20,68.79,adjustment,False
+2856794,"Navient Solutions, LLC.",TXN-2856794-2,2024-04-17,221.02,interest_charge,False
+1761319,"Receivables Performance Management, LLC",TXN-1761319-1,2025-04-10,2125.83,payment,True

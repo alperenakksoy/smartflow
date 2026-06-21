@@ -1,0 +1,3 @@
+Complaint COMP_002 received.
+Department: COMPLIANCE_TEAM
+Priority: HIGH

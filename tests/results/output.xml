@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.5 on win32)" generated="2026-06-20T17:28:41.937634" rpa="false" schemaversion="5">
+<suite id="s1" name="Compliance Test" source="C:\Users\Krunal Bhatia\Desktop\smartflow-rpa\tests\compliance_test.robot">
+<test id="s1-t1" name="DT-03 Rule 1 - Workplace Contact Alone Fires Only That Flag" line="11">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.143934" level="INFO">${ner} = {'workplace_contact': True, 'legal_threat': False, 'dispute_raised': False, 'communication_channel': 'none'}</msg>
+<var>${ner}</var>
+<arg>workplace_contact=${True}</arg>
+<arg>legal_threat=${False}</arg>
+<arg>dispute_raised=${False}</arg>
+<arg>communication_channel=none</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.142921" elapsed="0.001082"/>
+</kw>
+<kw name="Evaluate Compliance Flags" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:42.145026" level="INFO">${flags} = ['FDCPA_WORKPLACE_CONTACT']</msg>
+<var>${flags}</var>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:42.144753" elapsed="0.000316"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${flags}</arg>
+<arg>FDCPA_WORKPLACE_CONTACT</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.145315" elapsed="0.000622"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.147277" level="INFO">Length is 1.</msg>
+<arg>${flags}</arg>
+<arg>1</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.146360" elapsed="0.001042"/>
+</kw>
+<status status="PASS" start="2026-06-20T17:28:42.141354" elapsed="0.006472"/>
+</test>
+<test id="s1-t2" name="DT-03 Rule 5 - No Flags Detected Means No Compliance Action" line="21">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.150328" level="INFO">${ner} = {'workplace_contact': False, 'legal_threat': False, 'dispute_raised': False, 'communication_channel': 'none'}</msg>
+<var>${ner}</var>
+<arg>workplace_contact=${False}</arg>
+<arg>legal_threat=${False}</arg>
+<arg>dispute_raised=${False}</arg>
+<arg>communication_channel=none</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.149355" elapsed="0.001039"/>
+</kw>
+<kw name="Evaluate Compliance Flags" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:42.151322" level="INFO">${flags} = []</msg>
+<var>${flags}</var>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:42.150990" elapsed="0.000384"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.152465" level="INFO">Length is 0.</msg>
+<arg>${flags}</arg>
+<arg>0</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.151724" elapsed="0.000885"/>
+</kw>
+<status status="PASS" start="2026-06-20T17:28:42.148487" elapsed="0.004596"/>
+</test>
+<test id="s1-t3" name="DT-03 COLLECT Policy - Workplace Contact And Dispute Both Fire Together" line="30">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.155918" level="INFO">${ner} = {'workplace_contact': True, 'legal_threat': False, 'dispute_raised': True, 'communication_channel': 'none'}</msg>
+<var>${ner}</var>
+<arg>workplace_contact=${True}</arg>
+<arg>legal_threat=${False}</arg>
+<arg>dispute_raised=${True}</arg>
+<arg>communication_channel=none</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.154718" elapsed="0.001381"/>
+</kw>
+<kw name="Evaluate Compliance Flags" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:42.157306" level="INFO">${flags} = ['FDCPA_WORKPLACE_CONTACT', 'DISPUTE_RIGHTS_APPLICABLE']</msg>
+<var>${flags}</var>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:42.156769" elapsed="0.000630"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${flags}</arg>
+<arg>FDCPA_WORKPLACE_CONTACT</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.157989" elapsed="0.000621"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${flags}</arg>
+<arg>DISPUTE_RIGHTS_APPLICABLE</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.159129" elapsed="0.000545"/>
+</kw>
+<kw name="Length Should Be" owner="BuiltIn">
+<msg time="2026-06-20T17:28:42.161392" level="INFO">Length is 2.</msg>
+<arg>${flags}</arg>
+<arg>2</arg>
+<doc>Verifies that the length of the given item is correct.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.160314" elapsed="0.001246"/>
+</kw>
+<kw name="Execute Compliance Actions" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:43.591903" level="INFO">${result} = {'complaint_id': '12556127', 'fired_flags': ['FDCPA_WORKPLACE_CONTACT', 'DISPUTE_RIGHTS_APPLICABLE'], 'actions_executed': {'FDCPA_WORKPLACE_CONTACT': 'COMPLIANCE_CASES_CREATED', 'DISPUTE_RIGHTS_APPLIC...</msg>
+<var>${result}</var>
+<arg>12556127</arg>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:42.162227" elapsed="1.429788"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}[actions_executed][FDCPA_WORKPLACE_CONTACT]</arg>
+<arg>COMPLIANCE_CASES_CREATED</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.592554" elapsed="0.000601"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}[actions_executed][DISPUTE_RIGHTS_APPLICABLE][email_result][status]</arg>
+<arg>SENT</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.593391" elapsed="0.000398"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-06-20T17:28:43.594340" level="INFO">Email sent to: krunalbhatia456@gmail.com</msg>
+<arg>Email sent to: ${result}[actions_executed][DISPUTE_RIGHTS_APPLICABLE][email_result][actual_recipient]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.594003" elapsed="0.000397"/>
+</kw>
+<doc>Demonstrates COLLECT hit policy - two independent
+rules (1 and 3) both fire for the same complaint,
+unlike DT-01/DT-05's FIRST policy where only one
+rule would win. This test actually sends an email
+for the dispute rights notification.</doc>
+<status status="PASS" start="2026-06-20T17:28:42.153933" elapsed="1.440767"/>
+</test>
+<test id="s1-t4" name="DT-03 Rule 4 - Communication Channel Present Triggers Payment Verification" line="53">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-06-20T17:28:43.676193" level="INFO">${ner} = {'workplace_contact': False, 'legal_threat': False, 'dispute_raised': False, 'communication_channel': 'phone'}</msg>
+<var>${ner}</var>
+<arg>workplace_contact=${False}</arg>
+<arg>legal_threat=${False}</arg>
+<arg>dispute_raised=${False}</arg>
+<arg>communication_channel=phone</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.675629" elapsed="0.000601"/>
+</kw>
+<kw name="Evaluate Compliance Flags" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:43.676718" level="INFO">${flags} = ['VALIDATE_PAYMENT_RECORDS']</msg>
+<var>${flags}</var>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:43.676464" elapsed="0.000298"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${flags}</arg>
+<arg>VALIDATE_PAYMENT_RECORDS</arg>
+<doc>Fails if the ``value`` is not found from ``list``.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.677007" elapsed="0.000345"/>
+</kw>
+<kw name="Execute Compliance Actions" owner="compliance_keywords">
+<msg time="2026-06-20T17:28:43.918916" level="INFO">${result} = {'complaint_id': '5947459', 'fired_flags': ['VALIDATE_PAYMENT_RECORDS'], 'actions_executed': {'VALIDATE_PAYMENT_RECORDS': 'PAYMENT_REVIEW_TASKS_CREATED'}}</msg>
+<var>${result}</var>
+<arg>5947459</arg>
+<arg>${ner}</arg>
+<status status="PASS" start="2026-06-20T17:28:43.677602" elapsed="0.241739"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${result}[actions_executed][VALIDATE_PAYMENT_RECORDS]</arg>
+<arg>PAYMENT_REVIEW_TASKS_CREATED</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-06-20T17:28:43.919899" elapsed="0.000807"/>
+</kw>
+<status status="PASS" start="2026-06-20T17:28:43.675109" elapsed="0.246013"/>
+</test>
+<doc>DT-03 Compliance Assessment (COLLECT hit policy) -
+including a real email send for "Send consumer rights
+notification". Requires GMAIL_ADDRESS,
+GMAIL_APP_PASSWORD, and TEST_RECIPIENT_EMAIL to be set
+as environment variables before running.</doc>
+<status status="PASS" start="2026-06-20T17:28:41.941722" elapsed="1.980509"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Compliance Test" id="s1" pass="4" fail="0" skip="0">Compliance Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

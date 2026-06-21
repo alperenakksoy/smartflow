@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.13.5 on win32)" generated="2026-06-20T15:38:02.621638" rpa="true" schemaversion="5">
+<suite id="s1" name="Already Paid Batch" source="C:\Users\Krunal Bhatia\Desktop\smartflow-rpa\tests\already_paid_batch.robot">
+<test id="s1-t1" name="Process All Already Paid Complaints Through Full Branch" line="16">
+<kw name="Read Complaint Ids From Csv" owner="already_paid_keywords">
+<msg time="2026-06-20T15:38:02.713893" level="INFO">@{complaint_ids} = [ 16732211 | 7162548 | 16152328 | 4106394 | 5756181 | 7549860 | 1445097 | 2985828 | 1430454 | 12556127 | 5947459 | 3202065 | 1811733 | 3549081 | 3182601 | 6523234 | 4369012 | 3288570 | 3391060 | 30836...</msg>
+<var>@{complaint_ids}</var>
+<arg>${MOCK_PAYMENT_RECORDS}</arg>
+<doc>Reads the complaint_id column from a mock data CSV (e.g.
+mock_payment_records.csv) and returns a list of IDs. Implemented
+in Python rather than Robot Framework string-splitting keywords,
+which proved unreliable for this - csv.DictReader handles quoting
+and edge cases correctly, plain string splitting does not.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.712999" elapsed="0.000940"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-06-20T15:38:02.714778" level="INFO">Length is 133.</msg>
+<msg time="2026-06-20T15:38:02.714878" level="INFO">${total} = 133</msg>
+<var>${total}</var>
+<arg>${complaint_ids}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.714264" elapsed="0.000644"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\nLoaded ${total} complaint IDs to process</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.715113" elapsed="0.000519"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-20T15:38:02.716521" level="INFO">${verified_count} = 0</msg>
+<var>${verified_count}</var>
+<arg>${0}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.715915" elapsed="0.000636"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-20T15:38:02.717542" level="INFO">${not_verified_count} = 0</msg>
+<var>${not_verified_count}</var>
+<arg>${0}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.716807" elapsed="0.000778"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-20T15:38:02.718881" level="INFO">${ambiguous_count} = 0</msg>
+<var>${ambiguous_count}</var>
+<arg>${0}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.717951" elapsed="0.000979"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-20T15:38:02.719657" level="INFO">${header} = complaint_id,verification_result,final_action
+</msg>
+<var>${header}</var>
+<arg>complaint_id,verification_result,final_action\n</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.719250" elapsed="0.000450"/>
+</kw>
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-06-20T15:38:02.721612" level="INFO" html="true">Created file '&lt;a href="file://C:\Users\Krunal Bhatia\Desktop\smartflow-rpa\output\robot_batch_results.csv"&gt;C:\Users\Krunal Bhatia\Desktop\smartflow-rpa\output\robot_batch_results.csv&lt;/a&gt;'.</msg>
+<arg>${RESULTS_OUTPUT}</arg>
+<arg>${header}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-06-20T15:38:02.720163" elapsed="0.001617"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Run Already Paid Branch" owner="already_paid_keywords">
+<msg time="2026-06-20T15:38:02.729295" level="FAIL">OperationalError: no such table: account_status_updates</msg>
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<doc>Convenience keyword: runs the entire Already Paid branch in one
+call (all 3 lookups + gateway + terminal action), matching
+operational_actions.run_already_paid_branch(). Use this for quick
+end-to-end testing; use the individual keywords above when you
+want Camunda to control each step as a separate external task.</doc>
+<status status="FAIL" start="2026-06-20T15:38:02.722852" elapsed="0.009134">OperationalError: no such table: account_status_updates</status>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${verification}</var>
+<arg>${result}[verification_result]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.732295" elapsed="0.000045"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${action}</var>
+<arg>${result}[final_outcome][action]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.732483" elapsed="0.000025"/>
+</kw>
+<kw name="Catenate" owner="BuiltIn">
+<var>${line}</var>
+<arg>SEPARATOR=,</arg>
+<arg>${complaint_id}</arg>
+<arg>${verification}</arg>
+<arg>${action}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.732933" elapsed="0.000051"/>
+</kw>
+<kw name="Append To File" owner="OperatingSystem">
+<arg>${RESULTS_OUTPUT}</arg>
+<arg>${line}\n</arg>
+<doc>Appends the given content to the specified file.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733145" elapsed="0.000029"/>
+</kw>
+<if>
+<branch type="IF" condition="'${verification}' == 'verified'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${verified_count}</var>
+<arg>${verified_count} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733451" elapsed="0.000024"/>
+</kw>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733315" elapsed="0.000207"/>
+</branch>
+<branch type="ELSE IF" condition="'${verification}' == 'not_verified'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${not_verified_count}</var>
+<arg>${not_verified_count} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733679" elapsed="0.000022"/>
+</kw>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733566" elapsed="0.000183"/>
+</branch>
+<branch type="ELSE">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${ambiguous_count}</var>
+<arg>${ambiguous_count} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733890" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733786" elapsed="0.000176"/>
+</branch>
+<status status="NOT RUN" start="2026-06-20T15:38:02.733271" elapsed="0.000722"/>
+</if>
+<var name="${complaint_id}">16732211</var>
+<status status="FAIL" start="2026-06-20T15:38:02.722672" elapsed="0.011421">OperationalError: no such table: account_status_updates</status>
+</iter>
+<var>${complaint_id}</var>
+<value>@{complaint_ids}</value>
+<status status="FAIL" start="2026-06-20T15:38:02.722095" elapsed="0.012103">OperationalError: no such table: account_status_updates</status>
+</for>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>\n=== Already Paid Branch - Batch Run Summary ===</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.734695" elapsed="0.000036"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Total processed: ${total}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.735013" elapsed="0.000037"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Verified (collection stopped): ${verified_count}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.735289" elapsed="0.000032"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Not verified (marked outstanding): ${not_verified_count}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.735501" elapsed="0.000160"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Ambiguous (routed to human review): ${ambiguous_count}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.735838" elapsed="0.000025"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Results written to: ${RESULTS_OUTPUT}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.736118" elapsed="0.000057"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${total}</arg>
+<arg>133</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2026-06-20T15:38:02.736487" elapsed="0.000041"/>
+</kw>
+<doc>Reads every complaint_id from the mock payment
+records CSV and runs the complete Already Paid
+branch (3 lookups + gateway + terminal action) for
+each one, writing a results CSV for review.</doc>
+<status status="FAIL" start="2026-06-20T15:38:02.711686" elapsed="0.025198">OperationalError: no such table: account_status_updates</status>
+</test>
+<doc>Batch-processes every complaint in the real mock payment
+records file (output of build_mock_data_v2.py, which is
+grounded in the actual 133 IDs from classify.py + DT-1's
+real run on the full 6,000-row dataset) through the
+Already Paid BPMN branch, end to end.</doc>
+<status status="FAIL" start="2026-06-20T15:38:02.623739" elapsed="0.113917"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tasks</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Already Paid Batch" id="s1" pass="0" fail="1" skip="0">Already Paid Batch</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

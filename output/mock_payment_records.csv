@@ -1,0 +1,134 @@
+complaint_id,company,record_found,amount_on_record,payment_date_on_record,payment_method,matches_consumer_claim
+16732211,Resurgent Capital Services L.P.,True,1000.0,2024-08-05,check,True
+7162548,"Bread Financial Holdings, Inc.",True,2046.26,2024-11-09,cash,True
+16152328,Resurgent Capital Services L.P.,True,600.0,2024-12-20,auto_pay,True
+4106394,"Receivable Solutions, Inc.",True,1657.58,2025-10-08,check,True
+5756181,The Law Offices of Mitchell D. Bluhm & Associates,True,340.0,2024-06-06,check,True
+7549860,Experian Information Solutions Inc.,True,43.0,2025-06-11,cash,True
+1445097,Cottonwood Financial Ltd.,True,1830.99,2024-02-15,cash,True
+2985828,"National Credit Systems,Inc.",True,2128.49,2026-04-05,check,True
+1430454,Frost-Arnett Company,True,1171.37,2025-02-11,check,True
+12556127,"Slovin & Council Co., L.P.A.",True,1906.87,2024-06-02,auto_pay,partial
+5947459,SYNCHRONY FINANCIAL,False,,,,False
+3202065,"Commonwealth Financial Systems, Inc.",True,390.0,2025-07-03,cash,True
+1811733,"Dynamic Recovery Solutions, LLC",True,1639.98,2024-04-17,auto_pay,True
+3549081,"ProCollect, Inc.",True,277.26,2026-04-03,credit_card,partial
+3182601,"Receivables Performance Management, LLC",True,310.0,2026-01-24,auto_pay,True
+6523234,"Credit Resolutions, LLC",True,3600.0,2025-02-11,check,True
+4369012,"Credit Management Control, Inc.",True,3800.0,2025-12-07,auto_pay,True
+3288570,"National Credit Systems,Inc.",True,418.4,2026-01-27,check,partial
+3391060,Audit & Adjustment Co. Inc.,True,323.6,2026-03-12,credit_card,partial
+3083607,"Portfolio Recovery Associates, LLC",True,1694.02,2024-11-15,cash,False
+15906017,"I.C. System, Inc.",True,71.21,2024-05-27,credit_card,True
+8816792,"RentDebt Automated Collections, LLC",True,259.03,2025-09-20,cash,True
+1964123,"CCS Financial Services, Inc.",True,658.22,2025-09-15,bank_transfer,False
+7474420,Experian Information Solutions Inc.,True,2411.75,2026-01-30,credit_card,True
+5179955,"SUNRISE CREDIT SERVICES, INC",True,2590.98,2024-11-04,auto_pay,True
+2731613,"Convergent Resources, Inc.",True,200.0,2024-01-03,cash,True
+2857957,Ditech Financial LLC,True,28.0,2025-04-17,cash,True
+2208213,"Allied Collection Services, Inc. (Nevada)",True,692.22,2026-03-23,auto_pay,True
+17121595,"Eastern Account Systems of Connecticut, Inc.",True,500.0,2024-09-30,auto_pay,True
+3903842,"Ray Klein, Inc.",True,286.33,2025-11-12,bank_transfer,True
+6883757,Holloway Credit Solutions,True,170.0,2024-10-01,check,True
+16136597,World Acceptance Corporation,True,2031.49,2025-07-18,bank_transfer,True
+8121946,Linebarger Goggan Blair & Sampson LLP,True,1710.83,2026-02-08,credit_card,True
+2181270,"National Collection Systems, Inc.",True,1652.49,2025-07-16,auto_pay,True
+3996568,"LD Holdings Group, LLC",True,933.17,2024-07-11,credit_card,True
+6704054,SYNCHRONY FINANCIAL,False,,,,False
+6016223,"CAINE & WEINER COMPANY, INC.",True,440.0,2025-08-26,cash,True
+12058467,"Express Recovery Services, Inc.",True,150.0,2024-01-18,auto_pay,True
+15887791,Resurgent Capital Services L.P.,True,963.15,2024-02-26,check,partial
+3108448,"EQUIFAX, INC.",True,263.0,2024-10-25,auto_pay,partial
+4075810,"CCS Financial Services, Inc.",True,1218.4,2024-07-05,check,partial
+19349890,Resurgent Capital Services L.P.,True,2582.85,2025-10-06,cash,True
+6119891,Frost-Arnett Company,True,619.73,2025-06-19,bank_transfer,True
+10437063,"Portfolio Recovery Associates, LLC",True,390.26,2025-08-27,check,True
+9064599,CAPITAL ONE FINANCIAL CORPORATION,False,,,,False
+15004947,"Eastern Account Systems of Connecticut, Inc.",True,240.33,2024-07-10,bank_transfer,partial
+7123629,PNC Bank N.A.,True,1093.9,2024-04-15,check,partial
+20067327,ENCORE CAPITAL GROUP INC.,True,360.0,2025-02-23,auto_pay,True
+5142120,"Aspen National Financial, Inc.",True,1917.18,2025-06-12,credit_card,True
+2095042,"The CBE Group, Inc.",True,830.0,2024-03-26,cash,True
+1941175,"The CMI Group, Inc.",True,184.39,2026-05-16,bank_transfer,partial
+4843310,Merchants' Credit Guide Company,True,560.0,2024-02-21,auto_pay,True
+5766624,"ProCollect, Inc.",True,89.0,2024-11-06,credit_card,True
+2050074,"Receivables Management Partners, LLC",False,,,,False
+5261663,"NRA Group, LLC",True,2133.94,2026-03-17,check,True
+4300164,ENCORE CAPITAL GROUP INC.,True,50.0,2024-03-29,cash,True
+3274473,ENCORE CAPITAL GROUP INC.,True,200.0,2024-01-17,auto_pay,True
+6590841,"W&A Intermediate Co., LLC",True,2404.52,2024-05-10,cash,True
+3795557,"Bread Financial Holdings, Inc.",True,2725.44,2024-09-22,bank_transfer,True
+16076137,"National Credit Systems,Inc.",True,2607.21,2025-11-16,cash,True
+2443837,Perfection Collection,False,,,,False
+1339084,DISCOVER BANK,True,499.53,2026-01-12,bank_transfer,True
+3016738,Agency of Credit Control,True,533.11,2025-07-07,bank_transfer,True
+4187432,"Navient Solutions, LLC.",True,2159.29,2026-03-05,credit_card,True
+7862781,"Bread Financial Holdings, Inc.",True,1346.66,2024-09-14,bank_transfer,False
+2272824,"Recovery One, LLC",True,361.34,2025-05-16,cash,True
+5998007,Frost-Arnett Company,False,,,,False
+2479952,"Medical Data Systems, Inc.",True,769.4,2025-01-31,cash,True
+7424487,FirstPoint Collection Resources,True,1096.73,2025-08-30,auto_pay,True
+3446929,"STERLING JEWELERS, INC.",True,2286.59,2024-06-13,cash,True
+6800187,"Portfolio Recovery Associates, LLC",True,767.75,2024-07-11,cash,True
+3162847,"URS Holding, LLC",True,405.93,2025-11-05,auto_pay,True
+16933801,Resurgent Capital Services L.P.,True,770.0,2024-01-20,credit_card,True
+6884178,T.S. Holdings,True,85.0,2024-11-01,credit_card,True
+8876214,"Blitt and Gaines, P.C.",True,88534.7,2025-11-14,cash,partial
+1548431,"EOS Holdings, Inc.",True,580.0,2026-03-28,auto_pay,True
+7855905,"Second Round Limited Partnership, Austin, TX Branch",False,,,,False
+2494820,"GLA Collection Company, Inc.",True,2233.26,2024-03-31,credit_card,True
+8413600,OneMain Finance Corporation,True,511.77,2025-03-29,auto_pay,True
+2996796,"Choice Recovery, Inc.",True,16.0,2025-02-11,credit_card,True
+4652091,"AmerAssist A/R Solutions, Inc.",True,1656.46,2024-07-27,check,True
+3414260,Source Receivables Management LLC,True,455.42,2024-04-15,cash,False
+2315549,"Ideal Collection Services, Inc.",True,1830.96,2026-04-25,auto_pay,True
+5991810,"P.S.C., Inc",True,1971.95,2025-08-10,auto_pay,True
+3837651,"HW Holding, Inc",True,270.0,2025-03-29,bank_transfer,True
+8784230,"Helvey & Associates, Inc., Warsaw, IN Branch",True,1457.06,2024-07-12,auto_pay,partial
+1724574,TSC Accounts Receivable Solutions,True,282.62,2024-01-28,auto_pay,partial
+4657391,"I.C. System, Inc.",True,420.0,2025-10-25,credit_card,True
+14925154,ENCORE CAPITAL GROUP INC.,False,,,,False
+5117992,"Westlake Services, LLC",True,2580.42,2025-02-03,credit_card,partial
+20131821,Resurgent Capital Services L.P.,True,1181.58,2024-09-15,credit_card,True
+15987831,AAA Collections,True,2367.66,2025-06-07,bank_transfer,partial
+18865827,"CCS Financial Services, Inc.",True,2900.0,2024-11-11,check,True
+11851367,T.S. Holdings,True,739.01,2024-03-18,check,True
+7592547,"RentDebt Automated Collections, LLC",True,1000.0,2026-04-14,auto_pay,True
+3039543,"STERLING JEWELERS, INC.",True,207.02,2025-03-28,bank_transfer,partial
+2424504,"Trident Asset Management, L.L.C.",True,180.64,2024-06-30,check,partial
+3025894,"I.C. System, Inc.",True,2154.85,2025-03-03,bank_transfer,partial
+11100260,FISERV FINXACT CORE,True,479.43,2024-11-24,credit_card,True
+12148856,"COLLECTIONS USA, INC.",True,1878.15,2025-09-17,auto_pay,True
+4721193,"Nationwide Credit & Collection, Inc.",True,40.0,2025-09-03,bank_transfer,True
+13912453,DigniFi,True,1069.42,2024-09-27,cash,True
+6527838,"W&A Intermediate Co., LLC",True,988.43,2025-07-23,cash,partial
+10075465,"W&A Intermediate Co., LLC",True,728.85,2024-02-20,credit_card,True
+5238359,"Paypal Holdings, Inc",False,,,,False
+2742833,"CITIBANK, N.A.",False,,,,False
+16128745,"Alliance One, Inc.",True,85.0,2024-05-10,cash,True
+9713814,DISCOVER BANK,True,2259.58,2025-08-26,check,True
+6026591,"CCS Financial Services, Inc.",True,157.86,2024-08-25,auto_pay,partial
+4532432,Experian Information Solutions Inc.,True,941.46,2025-03-29,bank_transfer,True
+2820505,"PMAB,LLC",True,341.13,2025-09-23,cash,partial
+4576893,Consumer Adjustment Company Incorporated,True,1982.02,2024-01-19,cash,True
+19338563,Resurgent Capital Services L.P.,True,746.53,2025-05-15,check,True
+1637480,Optima Recovery Services LLC.,True,1665.33,2024-09-17,check,partial
+1592978,ERC,True,1594.72,2024-02-09,credit_card,partial
+3300960,TD BANK US HOLDING COMPANY,True,390.0,2024-03-05,check,True
+18059501,"NRA Group, LLC",True,2238.07,2024-11-29,bank_transfer,True
+5544039,"BANK OF AMERICA, NATIONAL ASSOCIATION",True,703.57,2024-08-30,auto_pay,True
+13554183,Sezzle Inc.,True,2549.53,2025-03-11,cash,True
+9804090,"Law Office of Brett M. Borland, P.C.",True,1776.83,2024-05-22,auto_pay,True
+5348917,Santander Consumer USA Holdings Inc.,True,741.75,2024-07-24,credit_card,partial
+3210085,"FAIR COLLECTIONS & OUTSOURCING, INC.",True,330.5,2025-03-10,check,True
+1650292,ENCORE CAPITAL GROUP INC.,False,,,,False
+19786839,CL Holdings LLC,True,390.0,2025-03-27,cash,True
+2764277,"NRA Group, LLC",True,711.52,2026-01-31,auto_pay,True
+14256165,CONTRACT CALLERS INC,True,1416.77,2024-03-27,bank_transfer,False
+8758321,"W&A Intermediate Co., LLC",True,1720.65,2025-04-06,bank_transfer,True
+2646382,SYNCHRONY FINANCIAL,True,970.0,2025-05-01,check,True
+4249450,"Portfolio Recovery Associates, LLC",True,2341.67,2024-10-17,bank_transfer,True
+3849149,Consumer Adjustment Company Incorporated,True,1200.0,2026-04-01,check,True
+5147210,AFNI INC.,False,,,,False
+2856794,"Navient Solutions, LLC.",True,69.59,2025-07-17,check,partial
+1761319,"Receivables Performance Management, LLC",True,2125.83,2024-12-25,check,True

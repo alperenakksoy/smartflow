@@ -1,0 +1,3 @@
+Complaint COMP_001 received.
+Department: FRAUD_UNIT
+Priority: HIGH

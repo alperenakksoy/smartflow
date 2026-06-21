@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.10.0 on win32)" generated="2026-06-09T10:46:20.016383" rpa="false" schemaversion="5">
+<suite id="s1" name="Pipeline" source="C:\Users\Krunal Bhatia\Desktop\smartflow-rpa\tests\pipeline.robot">
+<test id="s1-t1" name="Process Complaint Using Decision Table" line="9">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.090086" level="INFO">${complaint_id} = COMP_001</msg>
+<var>${complaint_id}</var>
+<arg>COMP_001</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.090086" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.092120" level="INFO">${product} = credit_card</msg>
+<var>${product}</var>
+<arg>credit_card</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.090086" elapsed="0.002034"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.092120" level="INFO">${issue} = unauthorized_transaction</msg>
+<var>${issue}</var>
+<arg>unauthorized_transaction</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.092120" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.092120" level="INFO">${sub_issue} = fraud</msg>
+<var>${sub_issue}</var>
+<arg>fraud</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.092120" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.092120" level="INFO">${narrative} = Customer says transaction was unauthorized and not made by them.</msg>
+<var>${narrative}</var>
+<arg>Customer says transaction was unauthorized and not made by them.</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.092120" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.092120" level="INFO">${confidence} = 0.92</msg>
+<var>${confidence}</var>
+<arg>0.92</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.092120" elapsed="0.000000"/>
+</kw>
+<kw name="Apply Decision Table">
+<if>
+<branch type="IF" condition="${confidence} &lt; 0.6">
+<kw name="Create Human Review Case" owner="operational_actions">
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>Low confidence output</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.095650" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" start="2026-06-09T10:46:20.095650" elapsed="0.000000"/>
+</return>
+<status status="NOT RUN" start="2026-06-09T10:46:20.095650" elapsed="0.000000"/>
+</branch>
+<status status="PASS" start="2026-06-09T10:46:20.095650" elapsed="0.000000"/>
+</if>
+<if>
+<branch type="IF" condition="'${product}' == 'credit_card'">
+<kw name="Apply Credit Card Decision Table">
+<kw name="Run Credit Card Workflow" owner="credit_card_workflow">
+<msg time="2026-06-09T10:46:20.098024" level="INFO">${result} = {'department': 'FRAUD_UNIT', 'priority': 'HIGH', 'human_review': True, 'workflow_action': 'BLOCK_CARD_AND_INVESTIGATE', 'resolution': 'Fraud investigation case created. Temporary card block recommende...</msg>
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>${product}</arg>
+<arg>${issue}</arg>
+<arg>${narrative}</arg>
+<arg>${confidence}</arg>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.098024" level="INFO">${department} = FRAUD_UNIT</msg>
+<var>${department}</var>
+<arg>${result}[department]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.098024" level="INFO">${priority} = HIGH</msg>
+<var>${priority}</var>
+<arg>${result}[priority]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.098024" level="INFO">${resolution} = Fraud investigation case created. Temporary card block recommended.</msg>
+<var>${resolution}</var>
+<arg>${result}[resolution]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T10:46:20.098024" level="INFO">${action} = BLOCK_CARD_AND_INVESTIGATE</msg>
+<var>${action}</var>
+<arg>${result}[workflow_action]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.000000"/>
+</kw>
+<kw name="Insert Case Record" owner="db_utils">
+<arg>${complaint_id}</arg>
+<arg>${department}</arg>
+<arg>${priority}</arg>
+<arg>${resolution}</arg>
+<status status="PASS" start="2026-06-09T10:46:20.098024" elapsed="0.012067"/>
+</kw>
+<if>
+<branch type="IF" condition="'${action}' == 'BLOCK_CARD_AND_INVESTIGATE'">
+<kw name="Create Fraud Case" owner="operational_actions">
+<msg time="2026-06-09T10:46:20.115081" level="FAIL">OperationalError: no such table: fraud_cases</msg>
+<arg>${complaint_id}</arg>
+<arg>Credit card fraud or unauthorized transaction</arg>
+<status status="FAIL" start="2026-06-09T10:46:20.112096" elapsed="0.002985">OperationalError: no such table: fraud_cases</status>
+</kw>
+<status status="FAIL" start="2026-06-09T10:46:20.110091" elapsed="0.004990">OperationalError: no such table: fraud_cases</status>
+</branch>
+<branch type="ELSE IF" condition="'${action}' == 'REVIEW_TRANSACTION_HISTORY'">
+<kw name="Create Merchant Review Task" owner="operational_actions">
+<arg>${complaint_id}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE IF" condition="'${action}' == 'CHECK_PAYMENT_RECORDS'">
+<kw name="Create Payment Review Task" owner="operational_actions">
+<arg>${complaint_id}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</branch>
+<branch type="ELSE">
+<kw name="Create Standard Review Task" owner="operational_actions">
+<arg>${complaint_id}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</branch>
+<status status="FAIL" start="2026-06-09T10:46:20.110091" elapsed="0.004990">OperationalError: no such table: fraud_cases</status>
+</if>
+<kw name="Generate Acknowledgment" owner="db_utils">
+<arg>${complaint_id}</arg>
+<arg>${department}</arg>
+<arg>${priority}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<kw name="Write Evaluation Log" owner="db_utils">
+<arg>${result}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</return>
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>${product}</arg>
+<arg>${issue}</arg>
+<arg>${sub_issue}</arg>
+<arg>${narrative}</arg>
+<arg>${confidence}</arg>
+<status status="FAIL" start="2026-06-09T10:46:20.097077" elapsed="0.018004">OperationalError: no such table: fraud_cases</status>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</return>
+<status status="FAIL" start="2026-06-09T10:46:20.095650" elapsed="0.019431">OperationalError: no such table: fraud_cases</status>
+</branch>
+<status status="FAIL" start="2026-06-09T10:46:20.095650" elapsed="0.019431">OperationalError: no such table: fraud_cases</status>
+</if>
+<if>
+<branch type="IF" condition="'${product}' == 'debt_collection'">
+<kw name="Apply Debt Collection Decision Table">
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>${product}</arg>
+<arg>${issue}</arg>
+<arg>${sub_issue}</arg>
+<arg>${narrative}</arg>
+<arg>${confidence}</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</return>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</branch>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</if>
+<kw name="Create Human Review Case" owner="operational_actions">
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>Unknown product</arg>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<return>
+<value>${result}</value>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</return>
+<var>${result}</var>
+<arg>${complaint_id}</arg>
+<arg>${product}</arg>
+<arg>${issue}</arg>
+<arg>${sub_issue}</arg>
+<arg>${narrative}</arg>
+<arg>${confidence}</arg>
+<status status="FAIL" start="2026-06-09T10:46:20.095650" elapsed="0.019431">OperationalError: no such table: fraud_cases</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${result}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-06-09T10:46:20.115081" elapsed="0.000000"/>
+</kw>
+<status status="FAIL" start="2026-06-09T10:46:20.088082" elapsed="0.026999">OperationalError: no such table: fraud_cases</status>
+</test>
+<status status="FAIL" start="2026-06-09T10:46:20.018010" elapsed="0.097071"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Pipeline" id="s1" pass="0" fail="1" skip="0">Pipeline</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
