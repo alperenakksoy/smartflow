@@ -1,0 +1,16 @@
+# Robot Framework outputs
+output/
+logs/
+*.html
+*.xml
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.env
