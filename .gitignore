@@ -1,16 +1,26 @@
-# Robot Framework outputs
-output/
-logs/
-*.html
-*.xml
-
 # Python
 __pycache__/
 *.pyc
+*.pyo
 
-# Jupyter
-.ipynb_checkpoints/
+# Robot Framework run artifacts (regenerated every run, not source)
+log.html
+output.xml
+report.html
+tests/results/
+tests/results_batch/
 
-# Virtual environments
-venv/
+# Runtime-generated data - regenerate locally instead of committing
+data/case_management.db
+logs/*.jsonl
+output/*.csv
+output/*.txt
+
+# Credentials - NEVER commit these
 .env
+*.env
+
+# Editor/OS noise
+.vscode/
+.DS_Store
+Thumbs.db
