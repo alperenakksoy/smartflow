@@ -1,0 +1,2 @@
+prompt_type,group,product_acc,issue_acc_exact,issue_acc_fuzzy,avg_prod_conf,avg_issue_conf,avg_ner_conf,auto_process,human_review,unclassified
+few_shot_fuzzy,C,90.5%,34.5%,34.5%,0.946,0.792,0.900,30%,70%,0%

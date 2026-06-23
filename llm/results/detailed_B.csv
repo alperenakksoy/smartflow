@@ -1,0 +1,2 @@
+group,sample_idx,true_product,pred_product,true_issue,pred_issue,combined_confidence,product_confidence,issue_confidence,ner_confidence,product_correct,issue_exact,issue_fuzzy_match,decision
+B,0,Debt collection,Debt collection,Attempts to collect debt not owed,Attempts to collect debt not owed,0.8927,0.9397,0.9927,0.45,1,1,1,HUMAN_REVIEW

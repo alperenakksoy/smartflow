@@ -1,7 +1,17 @@
-# Python
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python & testing
 __pycache__/
+.pytest_cache/
 *.pyc
 *.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
 
 # Robot Framework run artifacts (regenerated every run, not source)
 log.html
@@ -10,17 +20,29 @@ report.html
 tests/results/
 tests/results_batch/
 
-# Runtime-generated data - regenerate locally instead of committing
-data/case_management.db
-logs/*.jsonl
-output/*.csv
-output/*.txt
-
-# Credentials - NEVER commit these
+# Environment / Credentials - NEVER commit these
 .env
 *.env
 
-# Editor/OS noise
+# Large data files
+test_set_final.csv
+datasets/*.csv
+
+# Runtime-generated data & logs
+data/case_management.db
+logs/*.jsonl
+logs/*.log
+output/*.csv
+output/*.txt
+
+# Editor & OS
 .vscode/
-.DS_Store
+.idea/
+.claude/
+*.DS_Store
 Thumbs.db
+
+# Presentation files
+brief/
+*.pptx
+*.pdf
