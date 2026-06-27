@@ -27,7 +27,7 @@ logger = logging.getLogger("smartflow.csv_poller")
 
 SOURCE_CSV = os.getenv(
     "CSV_SOURCE_PATH",
-    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "test_set_final.csv"),
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "llm", "datasets", "group_A.csv"),
 )
 
 ID_COLUMN = "Complaint ID"
