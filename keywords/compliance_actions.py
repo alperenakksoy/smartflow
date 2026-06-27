@@ -62,7 +62,7 @@ def evaluate_compliance_flags(ner_result):
     if ner_result.get("dispute_raised"):
         fired.append("DISPUTE_RIGHTS_APPLICABLE")
 
-    if ner_result.get("communication_channel") in ("phone", "mail", "in_person", "unknown"):
+    if ner_result.get("communication_channel") in ("phone", "mail", "in_person"):
         fired.append("VALIDATE_PAYMENT_RECORDS")
 
     return fired

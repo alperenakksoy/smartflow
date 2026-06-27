@@ -110,7 +110,7 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
         )
 
     # ---- Step 2: Gate on decision ----
-    if decision == "HUMAN_REVIEW":
+    if decision in ("HUMAN_REVIEW", "UNCLASSIFIED"):
         human_review_result = oa.create_human_review_case(
             complaint_id,
             reason=(
