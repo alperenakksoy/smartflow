@@ -18,8 +18,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from adapter import process_llm_output
 
 
-# Backend database connection
-BACKEND_DB_PATH = os.getenv("BACKEND_DB_PATH", "../case_management.db")
+# Backend database connection.
+# Real DB lives at <project_root>/data/case_management.db (see setup_db.py
+# and keywords/db_utils.py). This file lives in keywords/, so the correct
+# relative default is "../data/case_management.db", not "../case_management.db".
+# Override with BACKEND_DB_PATH if running from a different working directory
+# (e.g. inside Docker, where backend/main.py sets this to an absolute path).
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_DEFAULT_DB_PATH = os.path.join(THIS_DIR, "..", "data", "case_management.db")
+BACKEND_DB_PATH = os.getenv("BACKEND_DB_PATH", _DEFAULT_DB_PATH)
 
 
 class queue_poller:

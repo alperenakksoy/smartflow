@@ -1,98 +1,145 @@
 """
-main.py
-=======
-Updated to enqueue complaints for RPA instead of calling HTTP endpoints.
+backend/main.py
+================
+The bridge, exposed as a FastAPI app.
+
+    Complaint arrives (POST /complaints, or auto-pulled from a CSV)
+        -> complaints_queue (status=PENDING)
+        -> [worker] llm/smartflow_pipeline.run_pipeline()   -> CLASSIFIED
+        -> [worker] keywords/adapter.process_llm_output()   -> COMPLETE
+
+Both background loops (the classify+route worker, and the CSV poller)
+start automatically when the app starts (see `lifespan` below) - nothing
+extra to run by hand. Robot Framework / queue_poller.py is NOT required
+for this bridge; the worker calls the RPA adapter directly in-process.
+keywords/queue_poller.py + tests/monitor_and_route.robot are still there
+and still work against the same table, in case you want Robot driving
+routing for the RPA-tooling side of the assignment instead.
+
+Run locally:
+    uvicorn backend.main:app --reload --port 8000   (from project root)
+
+Run in Docker: see Dockerfile / docker-compose.yml.
 """
 
-from fastapi import FastAPI
-from schemas import ComplaintInput, PipelineResult, LLMOutput
-from pipeline_llm import run_llm_pipeline
-from pipeline_rules import run_rule_pipeline
-from consistency import check_mismatch
-from database import write_result, get_result
-from queue_manager import enqueue_complaint, init_queue_table, get_queue_status
+import json
+import logging
+import os
+import subprocess
+import sys
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+from fastapi import FastAPI, HTTPException
 
-# Initialize queue table on startup
-@app.on_event("startup")
-def startup():
-    init_queue_table()
-    print("[STARTUP] Queue table initialized")
+from . import db, worker, csv_poller
+from .schemas import ComplaintIn, ComplaintOut
+
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("smartflow.api")
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+WORKER_POLL_INTERVAL = float(os.getenv("WORKER_POLL_INTERVAL", "3"))
+WORKER_BATCH_SIZE = int(os.getenv("WORKER_BATCH_SIZE", "5"))
+CSV_POLL_INTERVAL = float(os.getenv("CSV_POLL_INTERVAL", "10"))
+CSV_POLL_BATCH_SIZE = int(os.getenv("CSV_POLL_BATCH_SIZE", "10"))
+CSV_POLL_ENABLED = os.getenv("CSV_POLL_ENABLED", "true").lower() == "true"
 
 
-@app.post("/analyze", response_model=PipelineResult)
-def analyze(complaint: ComplaintInput):
-    """
-    Main LLM analysis endpoint.
-    Processes complaint through LLM pipeline, then enqueues for RPA if AUTO_ROUTE.
-    """
-    
-    # LLM pipeline
-    llm = run_llm_pipeline(complaint)
+def _ensure_db_initialized() -> None:
+    """Run setup_db.py once at startup so complaints_queue + case tables exist."""
+    os.makedirs(os.path.dirname(db.DB_PATH), exist_ok=True)
+    subprocess.run([sys.executable, os.path.join(PROJECT_ROOT, "setup_db.py")], check=True)
+    logger.info("Database ready at %s", db.DB_PATH)
 
-    # Rule-based pipeline
-    rule = run_rule_pipeline(complaint)
 
-    # Mismatch = Group C detection
-    mismatch = check_mismatch(llm["product"], rule["department_code"])
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    _ensure_db_initialized()
 
-    # Human review if low confidence or mismatch
-    human_review = llm["decision"] == "HUMAN_REVIEW" or mismatch
-
-    result = PipelineResult(
-        complaint_id=complaint.complaint_id,
-        department_code=rule["department_code"] if human_review else llm_to_dept(llm["product"], llm["issue"]),
-        priority=llm["priority"],
-        llm_output=LLMOutput(
-            product=llm["product"],
-            issue=llm["issue"],
-            priority=llm["priority"],
-            sentiment="neutral",
-            confidence=llm["combined_confidence"],
-        ),
-        rule_based_department=rule["department_code"],
-        mismatch_flagged=mismatch,
-        human_review=human_review,
-        source="FALLBACK" if human_review else "LLM",
-    )
-
-    # Write to results database
-    write_result(result)
-    
-    # ===== NEW: ENQUEUE FOR RPA IF AUTO_ROUTE =====
-    if not human_review and llm["decision"] == "AUTO_ROUTE":
-        enqueue_complaint(
-            complaint_id=complaint.complaint_id,
-            llm_output=llm,
-            narrative=complaint.complaint_narrative or ""
-        )
-        print(f"[ANALYZE] ✓ Complaint {complaint.complaint_id} enqueued for RPA processing")
+    import asyncio
+    tasks = [asyncio.create_task(worker.run_forever(WORKER_POLL_INTERVAL, WORKER_BATCH_SIZE))]
+    if CSV_POLL_ENABLED:
+        tasks.append(asyncio.create_task(csv_poller.run_forever(CSV_POLL_INTERVAL, CSV_POLL_BATCH_SIZE)))
     else:
-        reason = "HUMAN_REVIEW" if human_review else llm["decision"]
-        print(f"[ANALYZE] ⊘ Complaint {complaint.complaint_id} not enqueued (reason: {reason})")
-    # ===== END NEW =====
-    
-    return result
+        logger.info("CSV auto-poll disabled (CSV_POLL_ENABLED=false)")
+
+    yield
+
+    for t in tasks:
+        t.cancel()
 
 
-@app.get("/compare/{complaint_id}")
-def compare(complaint_id: str):
-    """Get previous analysis result."""
-    return get_result(complaint_id)
+app = FastAPI(title="SmartFlow LLM->RPA Bridge", lifespan=lifespan)
+
+
+def _row_to_out(row: dict) -> ComplaintOut:
+    return ComplaintOut(
+        complaint_id=row["complaint_id"],
+        status=row["status"],
+        source=row.get("source", "api"),
+        narrative=row.get("narrative"),
+        llm_output=json.loads(row["llm_output"]) if row.get("llm_output") else None,
+        rpa_result=json.loads(row["rpa_result"]) if row.get("rpa_result") else None,
+        error_message=row.get("error_message"),
+        created_at=row.get("created_at"),
+        updated_at=row.get("updated_at"),
+    )
 
 
 @app.get("/health")
 def health():
-    """Health check endpoint."""
-    return {"status": "ok"}
+    return {"status": "ok", "db_path": db.DB_PATH}
 
 
-@app.get("/queue/status")
-def queue_status_endpoint():
-    """Get current queue statistics."""
-    stats = get_queue_status()
-    return {
-        "queue_stats": stats,
-        "message": "Robot Framework is polling this queue for pending complaints"
-    }
+@app.post("/complaints", response_model=ComplaintOut, status_code=201)
+def submit_complaint(payload: ComplaintIn):
+    """
+    Push a complaint into the pipeline immediately. Returns the queued
+    row with status=PENDING - poll GET /complaints/{id} to see it move
+    through CLASSIFIED -> COMPLETE as the background worker picks it up
+    (every WORKER_POLL_INTERVAL seconds).
+    """
+    narrative = payload.narrative or ""
+    inserted = db.enqueue_complaint(payload.complaint_id, narrative, source="api")
+    if not inserted:
+        raise HTTPException(status_code=409, detail=f"complaint_id '{payload.complaint_id}' already queued")
+    row = db.get_one(payload.complaint_id)
+    return _row_to_out(row)
+
+
+@app.get("/complaints/{complaint_id}", response_model=ComplaintOut)
+def get_complaint(complaint_id: str):
+    row = db.get_one(complaint_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="complaint_id not found")
+    return _row_to_out(row)
+
+
+@app.get("/complaints", response_model=list[ComplaintOut])
+def list_recent(limit: int = 20):
+    return [_row_to_out(r) for r in db.recent(limit)]
+
+
+@app.get("/queue/stats")
+def stats():
+    """Counts per status - PENDING / CLASSIFYING / CLASSIFIED / COMPLETE / FAILED."""
+    return db.queue_stats()
+
+
+@app.post("/queue/run-once")
+def run_once():
+    """
+    Manually trigger one classify+route pass right now, instead of
+    waiting for the background loop's next tick. Handy for demos/tests.
+    """
+    n_classified = worker.classify_pending(WORKER_BATCH_SIZE)
+    n_routed = worker.route_classified(WORKER_BATCH_SIZE)
+    return {"classified": n_classified, "routed": n_routed}
+
+
+@app.post("/csv/poll-once")
+def csv_poll_once():
+    """Manually trigger one CSV scan right now instead of waiting for the timer."""
+    added = csv_poller.poll_once(CSV_POLL_BATCH_SIZE)
+    return {"enqueued": added}

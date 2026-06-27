@@ -18,6 +18,30 @@ CREATE TABLE IF NOT EXISTS case_management (
 )
 """)
 
+# ----------------------------------------------------------------
+# Bridge table between the LLM pipeline and the RPA adapter.
+# FastAPI (backend/) is the only thing that writes/reads this table:
+#   - ingestion endpoints / CSV poller  -> INSERT status='PENDING'
+#   - classify worker                   -> UPDATE status='CLASSIFIED', llm_output=...
+#   - route worker (adapter.py)         -> UPDATE status='COMPLETE', rpa_result=...
+# keywords/queue_poller.py (Robot Framework) can also read/write this
+# table if you choose to drive routing from Robot instead of FastAPI.
+# ----------------------------------------------------------------
+cur.execute("""
+CREATE TABLE IF NOT EXISTS complaints_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    complaint_id TEXT UNIQUE,
+    narrative TEXT,
+    source TEXT DEFAULT 'api',
+    status TEXT DEFAULT 'PENDING',
+    llm_output TEXT,
+    rpa_result TEXT,
+    error_message TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+""")
+
 tables = [
     "fraud_cases",
     "compliance_cases",

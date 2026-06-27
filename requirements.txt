@@ -1,0 +1,40 @@
+# SmartFlow - single requirements file covering all three pieces that
+# now run together as one FastAPI process:
+#   - llm/        the 4-layer Ollama/LangChain classification pipeline
+#   - keywords/   the RPA action modules called by keywords/adapter.py
+#   - backend/    the FastAPI bridge (new) gluing the two together
+#
+# Robot Framework is included too, since tests/*.robot and
+# keywords/queue_poller.py still work standalone if you want to drive
+# routing from Robot instead of (or alongside) the FastAPI worker.
+#
+# Install once from the project root:
+#   pip install -r requirements.txt
+
+# --- Bridge (FastAPI) ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+
+# --- LLM pipeline ---
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-openai>=0.1.0
+python-dotenv>=1.0.0
+tqdm>=4.65.0
+sentence-transformers>=2.7.0
+rapidfuzz>=3.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# --- Shared (LLM + RPA + backend all use these) ---
+pandas>=2.0.0
+numpy>=1.24.0
+
+# --- RPA ---
+robotframework>=6.1.0
+
+# --- Tests ---
+pytest>=7.4.0
+httpx>=0.27.0
