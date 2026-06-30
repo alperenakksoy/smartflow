@@ -41,8 +41,6 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pandas as pd
 from rapidfuzz import process, fuzz
-from sentence_transformers import SentenceTransformer
-
 from config import (
     DATASETS_DIR,
     ISSUE_FUZZY_THRESHOLD,
@@ -59,8 +57,6 @@ from utils.prompts import (
 from utils.issue_descriptions import (
     CREDIT_CARD_TAXONOMY,
     DEBT_COLLECTION_TAXONOMY,
-    CREDIT_CARD_DESCRIPTIONS,
-    DEBT_COLLECTION_DESCRIPTIONS,
 )
 
 # ── Load canonical issue lists from dataset ──────────────────────────────────
