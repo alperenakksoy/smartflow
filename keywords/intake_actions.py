@@ -1,22 +1,14 @@
 """
 intake_actions.py
 ==================
-Implements DT-01 Complaint Intake Validation actions. This is the first
-module to wire a BPMN Send Task to a real outbound email via
-email_utils.py, per the professor's instruction that notification steps
-be actually implemented rather than simulated as a written file.
+Implements DT-01 Complaint Intake Validation actions.
 
-DT-01 rules covered here (see DecisionTables_RPA.docx for full table):
-    Rule 2: narrative missing      -> Reject (no email - rejection is a
-                                       case-status change, not a Send Task
-                                       in the BPMN diagram)
-    Rule 3: consumer ID missing    -> Request missing information (THIS
-                                       is the Send Task this module
-                                       implements)
-    Rule 4: account number missing -> Proceed with warning (no email -
-                                       optional field, processing continues)
-    Rule 5: complaint type missing -> Request clarification, route to
-                                       manual review
+DT-01 rules covered here:
+    Rule 1: all fields present       -> Proceed to LLM classification
+    Rule 2: narrative missing        -> Reject
+    Rule 3: consumer ID missing      -> Request missing information (email)
+    Rule 4: account number missing   -> Proceed with warning
+    Rule 5: complaint type missing   -> Request clarification, manual review
 """
 
 import os
@@ -30,15 +22,6 @@ import email_utils as eu
 def validate_complaint_intake(complaint):
     """
     Implements DT-01 (hit policy: FIRST - first matching rule wins).
-
-    Args:
-        complaint: dict with keys narrative_present (bool),
-            consumer_id_provided (bool), complaint_type_identified (bool),
-            account_number_present (bool)
-
-    Returns:
-        dict with keys: validation_result, missing_fields (list),
-        next_action
     """
     if not complaint["narrative_present"]:
         return {
@@ -75,13 +58,17 @@ def validate_complaint_intake(complaint):
     }
 
 
-def request_missing_information(complaint_id, missing_fields):
+def request_missing_information(complaint_id, missing_fields, consumer_email=None):
     """
     BPMN Send Task: 'Request missing information'.
-    Fires when DT-01 Rule 3 (or Rule 5) determines required fields are
-    absent. Sends a real email (routed to the test mailbox per project
-    safety constraint - see email_utils.py docstring) and returns the
-    send result for logging / the BPMN service task's output.
+
+    Args:
+        complaint_id: the CFPB complaint ID
+        missing_fields: list of missing field names
+        consumer_email: the consumer's actual email address from their
+            complaint record, if available. In production this WOULD be
+            the real send-to address. Logged for audit purposes - the
+            actual envelope recipient is controlled by email_utils.py.
     """
     fields_list = ", ".join(missing_fields)
     subject = f"Additional information required - Complaint {complaint_id}"
@@ -100,6 +87,7 @@ def request_missing_information(complaint_id, missing_fields):
         subject=subject,
         body=body,
         logical_recipient="consumer",
+        intended_recipient_email=consumer_email,
     )
 
     return {
@@ -111,8 +99,6 @@ def request_missing_information(complaint_id, missing_fields):
 
 
 if __name__ == "__main__":
-    # Smoke test - requires GMAIL_ADDRESS, GMAIL_APP_PASSWORD,
-    # TEST_RECIPIENT_EMAIL to be set as environment variables first.
     test_complaint = {
         "narrative_present": True,
         "consumer_id_provided": False,
@@ -123,5 +109,9 @@ if __name__ == "__main__":
     print("Validation result:", validation)
 
     if validation["next_action"] == "REQUEST_MISSING_INFORMATION":
-        result = request_missing_information("TEST_001", validation["missing_fields"])
+        result = request_missing_information(
+            "TEST_001",
+            validation["missing_fields"],
+            consumer_email="test.consumer@example.com"
+        )
         print("Email send result:", result)
