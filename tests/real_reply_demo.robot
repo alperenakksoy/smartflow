@@ -67,8 +67,9 @@ Phase 2 - Poll Real Inbox And Resume Pipeline
     ...                finds your reply, and resumes the pipeline.
     Log To Console    \n=== PHASE 2: Polling real inbox for your reply ===
 
-    ${results}=    Poll And Resume All Replies
-    Length Should Be    ${results}    1
+    ${results}=    Poll And Resume All Replies    ${COMPLAINT_ID}
+    ${num_results}=    Get Length    ${results}
+    Should Be True    ${num_results} >= 1
     ${resume_result}=    Get From List    ${results}    0
     Should Be True    ${resume_result}[resumed]
 

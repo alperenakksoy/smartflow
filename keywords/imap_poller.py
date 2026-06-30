@@ -88,10 +88,24 @@ def _get_email_body(msg):
         return msg.get_payload(decode=True).decode(charset, errors="ignore")
 
 
-def poll_for_consumer_replies():
+def poll_for_consumer_replies(complaint_id_hint=None):
     """
-    Connects to the real support inbox via IMAP, finds all unread
-    messages, and extracts complaint replies from them.
+    Connects to the real support inbox via IMAP and finds messages
+    containing both a complaint ID and a Consumer ID reply pattern.
+
+    Gmail's IMAP SEARCH does not reliably combine multiple SUBJECT
+    clauses (e.g. SUBJECT "Re:" SUBJECT "Complaint" returns 0 results
+    even when matching messages exist) - a single SUBJECT clause works
+    correctly. So this searches broadly by complaint ID/keyword, then
+    relies on body-pattern matching (CONSUMER_ID_PATTERN) to identify
+    which of the matching messages is actually the consumer's reply,
+    rather than narrowing the IMAP query itself.
+
+    Args:
+        complaint_id_hint: if provided, searches for this specific
+            complaint ID in the subject (much faster, recommended).
+            If omitted, searches all messages with "Complaint" in the
+            subject (slower, scans more messages).
 
     Returns:
         list of dicts, each with keys:
@@ -106,9 +120,10 @@ def poll_for_consumer_replies():
     conn.login(imap_email, imap_password)
     conn.select("INBOX")
 
-    status, message_ids = conn.search(None, "UNSEEN")
+    search_term = str(complaint_id_hint) if complaint_id_hint else "Complaint"
+    status, message_ids = conn.search(None, f'SUBJECT "{search_term}"')
     if status != "OK" or not message_ids[0]:
-        print("[RPA] No unread messages found.")
+        print(f"[RPA] No messages matching subject '{search_term}' found.")
         conn.close()
         conn.logout()
         return []

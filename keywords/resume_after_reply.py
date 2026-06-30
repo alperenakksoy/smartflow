@@ -27,16 +27,22 @@ import intake_actions as ia
 import imap_poller
 
 
-def poll_and_resume_all_replies():
+def poll_and_resume_all_replies(complaint_id_hint=None):
     """
-    Polls the real support inbox for unread consumer replies, and for
-    each one found, resumes that complaint's pipeline automatically.
+    Polls the real support inbox for consumer replies, and for each
+    one found, resumes that complaint's pipeline automatically.
+
+    Args:
+        complaint_id_hint: if provided, narrows the IMAP search to
+            this specific complaint ID (faster, recommended when you
+            know which complaint you're waiting on). If omitted,
+            searches all messages with "Complaint" in the subject.
 
     Returns:
         list of dicts, one per reply processed, each with keys:
             complaint_id, validation, resumed (bool)
     """
-    replies = imap_poller.poll_for_consumer_replies()
+    replies = imap_poller.poll_for_consumer_replies(complaint_id_hint=complaint_id_hint)
 
     if not replies:
         print("[RPA] No consumer replies waiting - nothing to resume.")
