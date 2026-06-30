@@ -102,12 +102,10 @@ def _row_to_out(row: dict) -> ComplaintOut:
 @app.get("/health")
 def health():
     import urllib.request
-    import urllib.error
 
-    # Derive the Ollama host from the same env var that llm/config.py reads.
     _ollama_host = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/").removesuffix("/v1")
-    ollama_status = "unknown"
     ollama_model = os.getenv("OLLAMA_MODEL", "llama3.1")
+    ollama_status = "unknown"
     try:
         req = urllib.request.urlopen(f"{_ollama_host}/api/tags", timeout=2)
         data = json.loads(req.read())
