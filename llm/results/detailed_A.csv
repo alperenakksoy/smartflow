@@ -1,0 +1,6 @@
+group,sample_idx,true_product,pred_product,true_issue,pred_issue,combined_confidence,product_confidence,issue_confidence,ner_confidence,product_correct,issue_exact,issue_fuzzy_match,decision
+A,0,Credit card,Debt collection,"Other features, terms, or problems",Took or threatened to take negative or legal action,0.7213,0.9282,0.5078,0.95,0,0,0,HUMAN_REVIEW
+A,1,Debt collection,Debt collection,Written notification about debt,Attempts to collect debt not owed,0.8013,0.9969,0.6948,0.7,1,0,0,HUMAN_REVIEW
+A,2,Debt collection,Debt collection,Written notification about debt,Disclosure verification of debt,0.833,0.8601,0.944,0.4,1,0,0,HUMAN_REVIEW
+A,3,Debt collection,Debt collection,Attempts to collect debt not owed,Attempts to collect debt not owed,0.8458,0.9905,0.7132,0.95,1,1,1,HUMAN_REVIEW
+A,4,Debt collection,Debt collection,Took or threatened to take negative or legal action,Took or threatened to take negative or legal action,0.9113,0.9997,0.8379,0.95,1,1,1,HUMAN_REVIEW

@@ -1,0 +1,6 @@
+group,sample_idx,true_product,pred_product,true_issue,pred_issue,combined_confidence,product_confidence,issue_confidence,ner_confidence,product_correct,issue_exact,issue_fuzzy_match,decision
+C,0,Debt collection,Debt collection,False statements or representation,Attempts to collect debt not owed,0.9502,0.9997,0.9157,0.95,1,0,0,HUMAN_REVIEW
+C,1,Debt collection,Debt collection,Communication tactics,Threatened to contact someone or share information improperly,0.8694,0.9994,0.7542,0.95,1,0,0,HUMAN_REVIEW
+C,2,Debt collection,Credit card,Written notification about debt,Identity theft / Fraud / Embezzlement,0.9096,0.7978,0.9758,0.95,0,0,0,HUMAN_REVIEW
+C,3,Debt collection,Debt collection,Improper contact or sharing of info,Improper contact or sharing of info,0.9647,0.9561,0.9752,0.95,1,1,1,AUTO_PROCESS
+C,4,Debt collection,Debt collection,Written notification about debt,Written notification about debt,0.873,0.9998,0.7612,0.95,1,1,1,HUMAN_REVIEW

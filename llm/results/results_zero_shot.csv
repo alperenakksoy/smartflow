@@ -1,0 +1,3 @@
+prompt_type,group,product_acc,issue_acc,avg_prod_conf,avg_issue_conf,avg_ner_conf,auto_process,human_review,unclassified
+zero_shot,A,80.0%,6.7%,0.783,0.168,0.242,0%,20%,80%
+zero_shot,C,83.3%,13.3%,0.817,0.171,0.213,0%,23%,77%

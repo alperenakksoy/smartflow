@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python & testing
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Robot Framework run artifacts (regenerated every run, not source)
+log.html
+output.xml
+report.html
+tests/results/
+tests/results_batch/
+
+# Environment / Credentials - NEVER commit these
+.env
+*.env
+
+# Large data files
+test_set_final.csv
+datasets/*.csv
+
+# Runtime-generated data & logs
+data/case_management.db
+logs/*.jsonl
+logs/*.log
+output/*.csv
+output/*.txt
+
+# Editor & OS
+.vscode/
+.idea/
+.claude/
+*.DS_Store
+Thumbs.db
+
+# Presentation files
+brief/
+*.pptx
+*.pdf
