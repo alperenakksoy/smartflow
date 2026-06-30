@@ -12,7 +12,8 @@ LLM team's output dict (as shared in group chat, 2026-06-23):
         "product_confidence":    float,
         "issue":                 str,   # complaint sub-type:
                                         # "Identity Theft" / "Harassment" /
-                                        # "Debt Not Owed" / "Already Paid"
+                                        # "Debt Not Owed" / "Already Paid" /
+                                        # "Unclassified"
         "issue_confidence":      float,
         "amount":                float | None,
         "debt_status":           str | None,
@@ -32,6 +33,16 @@ LLM team's output dict (as shared in group chat, 2026-06-23):
 Usage:
     from adapter import process_llm_output
     result = process_llm_output(complaint_id, llm_output)
+
+Merge history:
+    - Krunal: fixed compliance_result defaulting to None when zero
+      compliance flags fire (was crashing downstream code that reads
+      result["compliance_result"]["fired_flags"]).
+    - Alperen: added "UNCLASSIFIED" decision to the human review gate,
+      to handle classify.py's blocked/unclassifiable complaints
+      (missing narrative, no consent) which should also route to
+      human review rather than attempting AUTO_PROCESS.
+    Both fixes combined here - they don't conflict, both are needed.
 """
 
 import os
@@ -61,7 +72,7 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
     """
     Main entry point. Takes the LLM team's output dict for one complaint
     and executes the correct RPA branch (or routes to human review if
-    decision == HUMAN_REVIEW).
+    decision == HUMAN_REVIEW or UNCLASSIFIED).
 
     Args:
         complaint_id: the CFPB complaint ID
@@ -74,7 +85,8 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
     Returns:
         dict with keys:
             complaint_id, decision, sub_type, branch_executed,
-            compliance_result (if compliance flags fired),
+            compliance_result (always a dict - fired_flags is [] if
+                nothing fired, never None),
             branch_result (if AUTO_PROCESS and branch exists),
             routed_to_human_review (bool)
     """
@@ -88,7 +100,15 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
         "sub_type": sub_type,
         "combined_confidence": combined_confidence,
         "branch_executed": None,
-        "compliance_result": None,
+        # Default to a safe empty structure, never None - downstream
+        # code (Robot Framework tests, other consumers) can always
+        # safely read compliance_result["fired_flags"] without a
+        # None-check, even when zero compliance flags fired.
+        "compliance_result": {
+            "complaint_id": str(complaint_id),
+            "fired_flags": [],
+            "actions_executed": {},
+        },
         "branch_result": None,
         "routed_to_human_review": False,
     }
@@ -110,11 +130,14 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
         )
 
     # ---- Step 2: Gate on decision ----
+    # HUMAN_REVIEW: low confidence, needs a human to confirm.
+    # UNCLASSIFIED: classify.py blocked this complaint entirely
+    # (missing narrative / no consent) - also can't be auto-processed.
     if decision in ("HUMAN_REVIEW", "UNCLASSIFIED"):
         human_review_result = oa.create_human_review_case(
             complaint_id,
             reason=(
-                f"LLM decision=HUMAN_REVIEW - "
+                f"LLM decision={decision} - "
                 f"combined_confidence={combined_confidence:.2f}, "
                 f"reason={llm_output.get('decision_reason', 'not provided')}"
             ),
@@ -177,9 +200,9 @@ def _run_already_paid_branch(complaint_id, llm_output, consumer_email=None):
 
 if __name__ == "__main__":
     # Smoke test using a synthetic LLM output dict matching the team's
-    # confirmed output structure. Tests all three routing paths:
+    # confirmed output structure. Tests four routing paths:
     # AUTO_PROCESS with implemented branch, AUTO_PROCESS with unimplemented
-    # branch, and HUMAN_REVIEW.
+    # branch, HUMAN_REVIEW, and UNCLASSIFIED.
     import json
 
     base_llm_output = {
@@ -211,12 +234,31 @@ if __name__ == "__main__":
     result2 = process_llm_output("99999001", llm_output_2)
     print(json.dumps(result2, indent=2, default=str))
 
-    print("\n=== Test 3: HUMAN_REVIEW (low confidence) ===")
+    print("\n=== Test 3: HUMAN_REVIEW (low confidence, zero compliance flags) ===")
     llm_output_3 = {
         **base_llm_output,
+        "workplace_contact": False,
+        "legal_threat": False,
+        "dispute_raised": False,
+        "communication_channel": "in_person_only_no_match",
         "combined_confidence": 0.55,
         "decision": "HUMAN_REVIEW",
         "decision_reason": "combined_confidence below threshold",
     }
     result3 = process_llm_output("99999002", llm_output_3)
     print(json.dumps(result3, indent=2, default=str))
+    assert result3["compliance_result"]["fired_flags"] == [], "compliance_result should default to empty, not None"
+
+    print("\n=== Test 4: UNCLASSIFIED (blocked by classify.py - missing narrative) ===")
+    llm_output_4 = {
+        **base_llm_output,
+        "issue": "Unclassified",
+        "combined_confidence": 0.0,
+        "decision": "UNCLASSIFIED",
+        "decision_reason": "missing_narrative",
+    }
+    result4 = process_llm_output("99999003", llm_output_4)
+    print(json.dumps(result4, indent=2, default=str))
+    assert result4["routed_to_human_review"] is True, "UNCLASSIFIED should route to human review"
+
+    print("\nAll assertions passed - both fixes verified working together.")
