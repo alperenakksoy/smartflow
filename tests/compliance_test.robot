@@ -50,12 +50,17 @@ DT-03 COLLECT Policy - Workplace Contact And Dispute Both Fire Together
     ...    SENT
     Log    Email sent to: ${result}[actions_executed][DISPUTE_RIGHTS_APPLICABLE][email_result][actual_recipient]
 
-DT-03 Rule 4 - Communication Channel Present Triggers Payment Verification
+DT-03 Rule 4 - Communication Channel Present AND Debt Already Paid Triggers Payment Verification
+    [Documentation]    Updated per Alperen's fix - Rule 4 now requires BOTH
+    ...                a communication channel AND debt_status=already_paid,
+    ...                not channel alone (channel alone fired spurious
+    ...                payment checks on every complaint).
     ${ner}=    Create Dictionary
     ...    workplace_contact=${False}
     ...    legal_threat=${False}
     ...    dispute_raised=${False}
     ...    communication_channel=phone
+    ...    debt_status=already_paid
     ${flags}=    Evaluate Compliance Flags    ${ner}
     List Should Contain Value    ${flags}    VALIDATE_PAYMENT_RECORDS
 

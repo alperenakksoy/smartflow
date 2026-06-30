@@ -13,12 +13,13 @@ FOLDER LAYOUT THIS EXPECTS (matches your actual project):
         keywords/
             classify.py
             dt1_classifier.py
-            run_batch_classification.py   <- this file
         resources/
             routing_table.py
+        scripts/
+            run_batch_classification.py   <- this file
 
 Run from the project root:
-    python keywords/run_batch_classification.py
+    python scripts/run_batch_classification.py
 """
 
 import sys
@@ -27,15 +28,16 @@ import csv
 import json
 
 # ----------------------------------------------------------------
-# Cross-folder import: routing_table.py lives in resources/, not
-# keywords/, so it's not found automatically. Add resources/ to the
-# import path before importing it.
+# Cross-folder import: classify.py / dt1_classifier.py live in
+# keywords/, routing_table.py lives in resources/ - neither is found
+# automatically from scripts/, so add both to the import path first.
 # ----------------------------------------------------------------
-THIS_DIR = os.path.dirname(os.path.abspath(__file__))          # .../keywords
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))          # .../scripts
 PROJECT_ROOT = os.path.dirname(THIS_DIR)                        # .../smartflow-rpa
+KEYWORDS_DIR = os.path.join(PROJECT_ROOT, "keywords")
 RESOURCES_DIR = os.path.join(PROJECT_ROOT, "resources")
 
-sys.path.insert(0, THIS_DIR)          # so classify.py / dt1_classifier.py resolve
+sys.path.insert(0, KEYWORDS_DIR)      # so classify.py / dt1_classifier.py resolve
 sys.path.insert(0, RESOURCES_DIR)     # so routing_table.py resolves
 
 from classify import classify_complaint   # noqa: E402
@@ -58,46 +60,36 @@ def main():
 
     results = []
     for row in rows:
-        complaint_id = row.get("Complaint ID")
-        consent = row.get("Consumer consent provided?", "") == "Consent provided"
-
         cls = classify_complaint(
-            complaint_id=complaint_id,
+            complaint_id=row["Complaint ID"],
             group_id=row.get("group_id"),
-            issue=row.get("Issue"),
+            issue=row["Issue"],
             sub_issue=row.get("Sub-issue"),
             narrative=row.get("Consumer complaint narrative"),
-            company=row.get("Company"),
-            state=row.get("State"),
+            company=row["Company"],
+            state=row["State"],
             sub_product=row.get("Sub-product"),
-            consent_provided=consent,
+            consent_provided=(row.get("Consumer consent provided?") == "Consent provided"),
         )
 
-        sub_type = cls["sub_type_confidence"]["assigned_sub_type"]
-        confidence = cls["sub_type_confidence"]["confidence_score"]
-        proceed = cls["routing_decision"]["proceed_to_rpa"]
-        reason = cls["routing_decision"]["reason"]
-        dept, priority = route(sub_type)
+        department = route(cls["sub_type_confidence"]["assigned_sub_type"])
 
         results.append({
-            "complaint_id": complaint_id,
-            "group_id": row.get("group_id"),
-            "assigned_sub_type": sub_type,
-            "confidence_score": confidence,
-            "proceed_to_rpa": proceed,
-            "reason": reason,
-            "department": dept,
-            "priority": priority,
+            "complaint_id": cls["complaint_id"],
+            "assigned_sub_type": cls["sub_type_confidence"]["assigned_sub_type"],
+            "confidence_score": cls["sub_type_confidence"]["confidence_score"],
+            "proceed_to_rpa": cls["routing_decision"]["proceed_to_rpa"],
+            "routing_reason": cls["routing_decision"]["reason"],
+            "department": department,
         })
 
-    # ---- write results CSV ----
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    os.makedirs(os.path.join(PROJECT_ROOT, "output"), exist_ok=True)
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(results[0].keys()))
         writer.writeheader()
         writer.writerows(results)
 
-    print(f"\nWrote {len(results)} results to {output_path}")
+    print(f"Wrote {len(results)} results to {output_path}")
 
     # ---- summary ----
     from collections import Counter
@@ -105,32 +97,25 @@ def main():
     dept_counts = Counter(r["department"] for r in results)
     proceed_count = sum(1 for r in results if r["proceed_to_rpa"])
 
-    print("\n--- Sub-type distribution ---")
+    print("--- Sub-type distribution ---")
     for k, v in sub_type_counts.items():
         print(f"  {k}: {v}")
 
-    print("\n--- Department routing ---")
+    print("--- Department routing ---")
     for k, v in dept_counts.items():
         print(f"  {k}: {v}")
 
-    unclassified = dept_counts.get("UNCLASSIFIED_QUEUE", 0)
-    missing_narrative_count = sum(1 for r in results if r["reason"] == "missing_narrative")
-    consent_blocked_count = sum(1 for r in results if r["reason"] == "consent_not_provided")
+    print(f"proceed_to_rpa = True: {proceed_count}/{len(results)}")
 
-    print(f"\nproceed_to_rpa = True: {proceed_count}/{len(results)}")
-    print(f"UNCLASSIFIED_QUEUE: {unclassified}/{len(results)}")
-    print(f"  - of which missing_narrative: {missing_narrative_count}")
-    print(f"  - of which consent_not_provided: {consent_blocked_count}")
-    print(f"  - of which other/unrecognized sub_type: {unclassified - missing_narrative_count - consent_blocked_count}")
-
-    # Only warn if rows are unclassified for a reason OTHER than the expected
-    # missing_narrative / consent_not_provided blocks - those are correct,
-    # intentional behavior, not bugs. A genuine warning is an unrecognized
-    # sub_type value reaching routing_table.py, which would indicate DT-1
-    # returned something outside its 4 valid outputs.
-    unexplained = unclassified - missing_narrative_count - consent_blocked_count
-    if unexplained > 0:
-        print(f"\n*** WARNING: {unexplained} rows hit UNCLASSIFIED_QUEUE for an unrecognized reason - check sub_type values ***")
+    unclassified = [r for r in results if r["assigned_sub_type"] == "Unclassified"]
+    if unclassified:
+        print(f"UNCLASSIFIED_QUEUE: {len(unclassified)}/{len(results)}")
+        missing_narrative = sum(1 for r in unclassified if r["routing_reason"] == "missing_narrative")
+        no_consent = sum(1 for r in unclassified if r["routing_reason"] == "consent_not_provided")
+        other = len(unclassified) - missing_narrative - no_consent
+        print(f"  - of which missing_narrative: {missing_narrative}")
+        print(f"  - of which consent_not_provided: {no_consent}")
+        print(f"  - of which other/unrecognized sub_type: {other}")
 
 
 if __name__ == "__main__":
