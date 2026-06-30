@@ -62,7 +62,13 @@ def evaluate_compliance_flags(ner_result):
     if ner_result.get("dispute_raised"):
         fired.append("DISPUTE_RIGHTS_APPLICABLE")
 
-    if ner_result.get("communication_channel") in ("phone", "mail", "in_person"):
+    # Rule 4: only trigger payment verification when the debt is explicitly
+    # claimed as already paid AND a known communication channel is present.
+    # Firing on channel alone causes spurious payment checks on every complaint.
+    if (
+        ner_result.get("communication_channel") in ("phone", "mail", "in_person")
+        and ner_result.get("debt_status") == "already_paid"
+    ):
         fired.append("VALIDATE_PAYMENT_RECORDS")
 
     return fired
@@ -90,6 +96,7 @@ def send_consumer_rights_notification(complaint_id):
     Sends a real email (routed to the test mailbox per project safety
     constraint - see email_utils.py) and suspends collection pending
     dispute resolution.
+    Email is skipped gracefully if GMAIL_* env vars are not configured.
     """
     subject = f"Your dispute rights - Complaint {complaint_id}"
     body = (
@@ -103,13 +110,16 @@ def send_consumer_rights_notification(complaint_id):
         f"This is an automated message from the complaint compliance system."
     )
 
-    email_result = eu.send_notification_email(
-        complaint_id=complaint_id,
-        notification_type="CONSUMER_RIGHTS_NOTIFICATION",
-        subject=subject,
-        body=body,
-        logical_recipient="consumer",
-    )
+    try:
+        email_result = eu.send_notification_email(
+            complaint_id=complaint_id,
+            notification_type="CONSUMER_RIGHTS_NOTIFICATION",
+            subject=subject,
+            body=body,
+            logical_recipient="consumer",
+        )
+    except eu.EmailConfigError as exc:
+        email_result = {"status": "SKIPPED", "reason": str(exc)}
 
     suspension_result = oa.create_collection_suspension(
         complaint_id,

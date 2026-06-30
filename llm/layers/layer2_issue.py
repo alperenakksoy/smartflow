@@ -68,9 +68,6 @@ _df = pd.read_csv(DATASETS_DIR / "group_A.csv")
 CREDIT_CARD_ISSUES     = _df[_df["Product"] == "Credit card"]["Issue"].unique().tolist()
 DEBT_COLLECTION_ISSUES = _df[_df["Product"] == "Debt collection"]["Issue"].unique().tolist()
 
-# ── Pre-embed issue labels for fuzzy matching (loaded once at import) ─────────
-_embedder = SentenceTransformer(SENTENCE_MODEL)
-
 # ── Build prompt sections once at import (no per-call overhead) ───────────────
 
 # Credit card — flat: descriptions + distinguishing notes, no examples
@@ -107,6 +104,8 @@ _dc_stage2_lists: dict[str, str] = {
 
 def _fuzzy_match(text: str, candidates: list[str]) -> str:
     """Return the best fuzzy match from candidates, or candidates[0] if below threshold."""
+    if not candidates:
+        return text
     result = process.extractOne(text, candidates, scorer=fuzz.token_sort_ratio)
     if result and result[1] >= ISSUE_FUZZY_THRESHOLD:
         return result[0]

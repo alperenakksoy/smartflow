@@ -27,9 +27,15 @@ def logprob_to_confidence(response, positive_token: str = "yes") -> float:
 
 
 def first_token_confidence(response) -> float:
-    """Return the raw probability of the first generated token."""
+    """Return the raw probability of the first generated token.
+
+    Falls back to 0.7 (not 0.0) when logprobs are unavailable — e.g. when
+    OLLAMA_LOGPROBS=false or the model does not support logprobs. Returning
+    0.0 would cause the confidence gate to classify every complaint as
+    UNCLASSIFIED regardless of the actual LLM answer.
+    """
     try:
         logprob = response.response_metadata["logprobs"]["content"][0]["logprob"]
         return round(float(np.exp(logprob)), 4)
     except (KeyError, IndexError, TypeError):
-        return 0.0
+        return 0.7
