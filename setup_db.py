@@ -80,6 +80,25 @@ CREATE TABLE IF NOT EXISTS response_deadlines (
 )
 """)
 
+# complaints_queue — written by FastAPI/LLM team after classification,
+# read by queue_poller.py and monitor_and_route.robot.
+# source column added to match backend/main.py schema (FastAPI sets
+# source='api' for POST /complaints and source='csv' for CSV poller).
+cur.execute("""
+CREATE TABLE IF NOT EXISTS complaints_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    complaint_id TEXT UNIQUE,
+    llm_output TEXT,
+    narrative TEXT,
+    status TEXT DEFAULT 'PENDING',
+    source TEXT DEFAULT 'api',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    rpa_result TEXT,
+    error_message TEXT
+)
+""")
+
 conn.commit()
 conn.close()
 print("All workflow tables created successfully.")
