@@ -58,7 +58,26 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
         dict with complaint_id, decision, sub_type, branch_executed,
         compliance_result, branch_result, resolution, routed_to_human_review
     """
-    sub_type = llm_output.get("issue", "Unknown")
+    _ISSUE_TO_SUBTYPE = {
+    # Debt Not Owned
+    "attempts to collect debt not owed":                    "Debt Not Owned",
+    "cont'd attempts collect debt not owed":                "Debt Not Owned",
+    "debt is not mine":                                     "Debt Not Owned",
+    # Already Paid
+    "debt was paid":                                        "Already Paid",
+    "debt was discharged in bankruptcy":                    "Already Paid",
+    # Harassment
+    "communication tactics":                                "Harassment",
+    "false statements or representation":                   "Harassment",
+    "took or threatened to take negative or legal action":  "Harassment",
+    "improper contact or sharing of info":                  "Harassment",
+    # Identity Theft
+    "fraud or scam":                                        "Identity Theft",
+    "identity theft / fraud / embezzlement":                "Identity Theft",
+}
+
+    raw_issue = llm_output.get("issue", "Unknown")
+    sub_type = _ISSUE_TO_SUBTYPE.get(raw_issue.lower().strip(), raw_issue)
     decision = llm_output.get("decision", "HUMAN_REVIEW")
     combined_confidence = llm_output.get("combined_confidence", 0.0)
 
