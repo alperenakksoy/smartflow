@@ -3,10 +3,19 @@ email_utils.py
 ===============
 Real SMTP email sending for BPMN Send Tasks.
 
-Credentials are read from environment variables - never hardcoded:
-    GMAIL_ADDRESS         - the sending Gmail account
-    GMAIL_APP_PASSWORD    - 16-character app password
-    TEST_RECIPIENT_EMAIL  - the inbox all notifications go to
+Credentials are read from environment variables - never hardcoded.
+
+Mailtrap sandbox (default, safe for testing):
+    SMTP_HOST              - e.g. sandbox.smtp.mailtrap.io
+    SMTP_PORT              - e.g. 587
+    SMTP_USERNAME           - Mailtrap inbox username
+    SMTP_PASSWORD           - Mailtrap inbox password
+    TEST_RECIPIENT_EMAIL    - the inbox all notifications go to
+
+Real Gmail (only if SMTP_USERNAME/SMTP_PASSWORD are not set):
+    GMAIL_ADDRESS           - the sending Gmail account
+    GMAIL_APP_PASSWORD      - 16-character app password
+    TEST_RECIPIENT_EMAIL    - the inbox all notifications go to
 """
 
 import os
@@ -19,8 +28,8 @@ THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(THIS_DIR)
 DB_PATH = os.path.join(PROJECT_ROOT, "data", "case_management.db")
 
-SMTP_HOST = "smtp.gmail.com"
-SMTP_PORT = 465
+SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", 465))
 
 
 class EmailConfigError(RuntimeError):
@@ -35,6 +44,22 @@ def _get_required_env(name):
             f"See email_utils.py docstring for setup instructions."
         )
     return value
+
+
+def _get_credentials():
+    """
+    Resolves SMTP credentials. Prefers SMTP_USERNAME/SMTP_PASSWORD
+    (Mailtrap or any generic SMTP provider). Falls back to
+    GMAIL_ADDRESS/GMAIL_APP_PASSWORD if those aren't set.
+    """
+    username = os.environ.get("SMTP_USERNAME")
+    password = os.environ.get("SMTP_PASSWORD")
+    if username and password:
+        return username, password
+
+    gmail_address = _get_required_env("GMAIL_ADDRESS")
+    gmail_app_password = _get_required_env("GMAIL_APP_PASSWORD")
+    return gmail_address, gmail_app_password
 
 
 def _log_notification(complaint_id, notification_type, logical_recipient,
@@ -73,8 +98,9 @@ def send_notification_email(complaint_id, notification_type, subject, body,
                             logical_recipient="consumer",
                             intended_recipient_email=None):
     """
-    Sends a real email via Gmail SMTP and logs the attempt to the audit
-    table. Single entry point for every BPMN Send Task in the workflow.
+    Sends a real email via SMTP (Mailtrap sandbox or Gmail) and logs the
+    attempt to the audit table. Single entry point for every BPMN Send
+    Task in the workflow.
 
     Args:
         complaint_id: the CFPB complaint ID this notification relates to
@@ -90,13 +116,12 @@ def send_notification_email(complaint_id, notification_type, subject, body,
         dict with keys: status ("SENT" or "FAILED"), actual_recipient,
         intended_recipient_email, error (only present if status == "FAILED")
     """
-    gmail_address = _get_required_env("GMAIL_ADDRESS")
-    gmail_app_password = _get_required_env("GMAIL_APP_PASSWORD")
+    username, password = _get_credentials()
     test_recipient = _get_required_env("TEST_RECIPIENT_EMAIL")
 
     msg = EmailMessage()
     msg["Subject"] = f"[RPA-SIM][{notification_type}] {subject}"
-    msg["From"] = gmail_address
+    msg["From"] = username
     msg["To"] = test_recipient
     msg.set_content(
         f"--- SIMULATED RECIPIENT: {logical_recipient} (complaint {complaint_id}) ---\n"
@@ -108,9 +133,17 @@ def send_notification_email(complaint_id, notification_type, subject, body,
     )
 
     try:
-        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as server:
-            server.login(gmail_address, gmail_app_password)
-            server.send_message(msg)
+        if SMTP_PORT == 465:
+            # Implicit SSL (Gmail-style)
+            with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as server:
+                server.login(username, password)
+                server.send_message(msg)
+        else:
+            # STARTTLS (Mailtrap sandbox and most other providers)
+            with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+                server.starttls()
+                server.login(username, password)
+                server.send_message(msg)
         status = "SENT"
         error = None
     except Exception as exc:
