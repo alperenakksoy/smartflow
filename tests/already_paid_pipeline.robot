@@ -7,12 +7,12 @@ Library           ../keywords/already_paid_keywords.py
 Library           Collections
 
 *** Variables ***
-# A known VERIFIED case from the real 133-complaint mock data run
+# A known VERIFIED case from the real group_A Already Paid mock data
 ${VERIFIED_ID}        16732211
 # A known NOT_VERIFIED case
-${NOT_VERIFIED_ID}     5947459
+${NOT_VERIFIED_ID}     3182601
 # A known AMBIGUOUS case
-${AMBIGUOUS_ID}        12556127
+${AMBIGUOUS_ID}        1811733
 
 *** Test Cases ***
 Already Paid Branch - Verified Payment Goes Through Full Yes Path
