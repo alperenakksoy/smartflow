@@ -1,19 +1,24 @@
 """
 build_mock_data_v2.py
 ======================
-Regenerates the mock company-side data store against the REAL 133 complaint
-IDs that came out of the actual classify.py + DT-1 run on the full 6,000-row
-dataset (output/batch_classification_results.csv), not the earlier 240-row
-curated subset.
+Regenerates the mock company-side data store against the REAL 74 complaint
+IDs that came out of the actual classify.py + DT-1 run on group_A.csv (the
+2,000-row group your CSV poller actually pulls from), not the earlier
+240-row curated test_set_final.csv (which produces a different 133-row
+Already Paid set the live pipeline does not use).
 
 Why regenerate rather than reuse the old files:
 The original mock_payment_records.csv etc. were built against a hand-picked
-240-row Already Paid subset. The real pipeline run only confidently classified
-133 of those (the rest were screened out for missing narrative or going to a
-different branch). Reusing the old mock files would mean ~45% of the rows in
-them no longer correspond to anything the live pipeline actually outputs.
+Already Paid subset that didn't correspond to group_A.csv at all. Reusing
+those files meant Complaint IDs from the CSV poller's actual input
+(group_A.csv) never matched anything in the mock data, so payment
+verification always returned not_verified regardless of ground truth.
 
 No pandas dependency - matches classify.py / run_batch_classification.py.
+
+Source file expected (output of classify.py's DT-1 run against group_A.csv,
+filtered to assigned_sub_type == "Already Paid"):
+    output/already_paid_74_source_groupA.csv
 
 Outputs (written to output/):
     mock_payment_records.csv
@@ -33,7 +38,7 @@ random.seed(42)
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))        # .../keywords
 PROJECT_ROOT = os.path.dirname(THIS_DIR)                      # .../smartflow-rpa
 
-SOURCE_PATH = os.path.join(PROJECT_ROOT, "output", "already_paid_133_source.csv")
+SOURCE_PATH = os.path.join(PROJECT_ROOT, "output", "already_paid_74_source_groupA.csv")
 
 PAYMENT_METHODS = ["bank_transfer", "credit_card", "check", "cash", "auto_pay"]
 
@@ -65,7 +70,7 @@ def load_rows(path):
 
 def main():
     rows = load_rows(SOURCE_PATH)
-    print(f"Loaded {len(rows)} real classified Already Paid complaints")
+    print(f"Loaded {len(rows)} real classified Already Paid complaints (group_A)")
 
     payment_records = []
     transaction_history = []
@@ -75,15 +80,15 @@ def main():
         cid = row["Complaint ID"]
         company = row["Company"]
         narrative = row["Consumer complaint narrative"]
-        supports = narrative_supports_payment(narrative)  # True for all 133 by construction
+        supports = narrative_supports_payment(narrative)  # True for all rows by construction
         claimed_amount = extract_dollar_amount(narrative)
         amount = claimed_amount if claimed_amount else round(random.uniform(50, 3000), 2)
         pay_date = random_date_within(900, 30)
 
-        # All 133 of these already passed the LLM confidence + narrative
-        # check, so weight outcomes more heavily toward verified than the
-        # earlier 240-row mock did - but still keep a real mix so the "No"
-        # and "Ambiguous" gateway paths get exercised too.
+        # All rows already passed the LLM confidence + narrative check via
+        # DT-1, so weight outcomes more heavily toward verified - but still
+        # keep a real mix so the "No" and "Ambiguous" gateway paths get
+        # exercised too.
         outcome = random.choices(
             ["verified", "not_verified", "ambiguous"],
             weights=[0.70, 0.15, 0.15],
