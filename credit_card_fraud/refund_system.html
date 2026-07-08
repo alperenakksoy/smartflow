@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartFlow Bank - Refund Management</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef2f6;
+}
+
+.header{
+    background:#0b355f;
+    color:white;
+    padding:18px;
+}
+
+.header h2{
+    margin:0;
+}
+
+.container{
+    width:900px;
+    margin:30px auto;
+}
+
+.panel{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+.row{
+    display:flex;
+    gap:20px;
+}
+
+.column{
+    flex:1;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    box-sizing:border-box;
+}
+
+.status{
+    padding:10px;
+    border-radius:5px;
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    margin-top:5px;
+    background:#f59e0b;
+}
+
+.refunded{
+    background:#16a34a;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+#approvalBtn{
+    background:#f59e0b;
+}
+
+#processRefundBtn{
+    background:#16a34a;
+}
+
+#saveRefundBtn{
+    background:#2563eb;
+}
+
+#refreshBtn{
+    background:#6b7280;
+}
+
+#message{
+    margin-top:20px;
+    padding:12px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:5px;
+    display:none;
+    font-weight:bold;
+}
+
+#activityLog{
+    margin-top:20px;
+    background:#f8fafc;
+    border:1px solid #ddd;
+    padding:10px;
+    height:180px;
+    overflow:auto;
+}
+
+.activity{
+    padding:6px;
+    border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>SmartFlow Bank - Refund Management System</h2>
+</div>
+
+<div class="container">
+<div class="panel">
+
+<div class="row">
+
+<div class="column">
+
+<label>Complaint ID</label>
+<input id="complaintId" value="">
+
+<label>Customer ID</label>
+<input id="customerId" value="">
+
+<label>Card Number</label>
+<input id="cardNumber" value="">
+
+<label>Refund Amount</label>
+<input id="refundAmount" value="">
+
+<label>Refund Status</label>
+<div id="refundStatus" class="status">PENDING</div>
+
+</div>
+
+<div class="column">
+
+<label>Approval Status</label>
+<input id="approvalStatus" value="Not Required" readonly>
+
+<button id="approvalBtn" onclick="requestApproval()">Request Manager Approval</button>
+
+<button id="processRefundBtn" onclick="processRefund()">Process Refund</button>
+
+<button id="saveRefundBtn" onclick="saveRefund()">Save</button>
+
+<button id="refreshBtn" onclick="refreshForm()">Refresh</button>
+
+<div id="message">Refund record saved successfully.</div>
+
+</div>
+
+</div>
+
+<h3>Refund Activity Log</h3>
+<div id="activityLog"></div>
+
+</div>
+</div>
+
+<script>
+function addLog(text){
+    let log = document.getElementById("activityLog");
+    log.innerHTML += "<div class='activity'>" + text + "</div>";
+}
+
+function requestApproval(){
+    document.getElementById("approvalStatus").value = "Manager Approval Requested";
+    addLog("Manager approval requested because refund amount exceeds approval threshold.");
+}
+
+function processRefund(){
+    let status = document.getElementById("refundStatus");
+    status.innerHTML = "REFUNDED";
+    status.className = "status refunded";
+    addLog("Refund processed.");
+}
+
+function saveRefund(){
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").innerHTML = "Refund record saved successfully.";
+    addLog("Refund record saved.");
+}
+
+function refreshForm(){
+    document.getElementById("complaintId").value = "";
+    document.getElementById("customerId").value = "";
+    document.getElementById("cardNumber").value = "";
+    document.getElementById("refundAmount").value = "";
+    document.getElementById("approvalStatus").value = "Not Required";
+
+    document.getElementById("refundStatus").innerHTML = "PENDING";
+    document.getElementById("refundStatus").className = "status";
+
+    document.getElementById("activityLog").innerHTML = "";
+    document.getElementById("message").style.display = "none";
+}
+</script>
+
+</body>
+</html>
