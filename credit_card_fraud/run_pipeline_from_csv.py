@@ -17,6 +17,7 @@ import os
 sys.path.insert(0, "resources")
 
 from resources import complaint_loader as cl
+from resources import db_complaint_loader as dbl
 from resources import intake_actions as ia
 from resources import identification_actions as id_a
 from resources import transaction_actions as ta
@@ -175,45 +176,24 @@ def process_complaint(complaint):
 def main():
     db.setup_database()
 
-    limit = 1
-    index = None
+    print("Reading latest credit card complaint from backend database...")
+    complaint = dbl.load_latest_credit_card_complaint()
 
-    if "--all" in sys.argv:
-        limit = None
-    elif "--limit" in sys.argv:
-        idx = sys.argv.index("--limit")
-        limit = int(sys.argv[idx + 1])
-    elif "--index" in sys.argv:
-        idx = sys.argv.index("--index")
-        index = int(sys.argv[idx + 1])
+    if complaint is None:
+        print("No credit card complaint found in the database queue.")
+        return
 
-    print("Loading complaints from group_A.csv...")
-    cl.print_summary()
+    print(f"Loaded complaint {complaint['complaint_id']} from database.")
+    print(f"Issue: {complaint['complaint_type']}")
+    print(f"Narrative: {complaint['narrative'][:70]}...")
     print()
 
-    all_complaints = cl.load_credit_card_complaints(limit=None)
-
-    if index is not None:
-        if index >= len(all_complaints):
-            print(f"Index {index} out of range - only {len(all_complaints)} complaints.")
-            return
-        complaints = [all_complaints[index]]
-    else:
-        complaints = all_complaints[:limit] if limit else all_complaints
-
-    print(f"Processing {len(complaints)} credit card complaint(s)...\n")
-
-    results = []
-    for complaint in complaints:
-        result = process_complaint(complaint)
-        results.append(result)
-        print()
+    result = process_complaint(complaint)
 
     print("=" * 60)
     print("PIPELINE SUMMARY")
     print("=" * 60)
-    for r in results:
-        print(f"  {r['complaint_id']}: {r['result']}")
+    print(f"  {result['complaint_id']}: {result['result']}")
 
 
 if __name__ == "__main__":
