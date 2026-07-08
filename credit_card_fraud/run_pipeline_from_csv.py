@@ -16,8 +16,9 @@ import os
 
 sys.path.insert(0, "resources")
 
-from resources import complaint_loader as cl
-from resources import db_complaint_loader as dbl
+#from resources import complaint_loader as cl
+#from resources import db_complaint_loader as dbl
+from resources import json_complaint_loader as jl
 from resources import intake_actions as ia
 from resources import identification_actions as id_a
 from resources import transaction_actions as ta
@@ -176,14 +177,14 @@ def process_complaint(complaint):
 def main():
     db.setup_database()
 
-    print("Reading latest credit card complaint from backend database...")
-    complaint = dbl.load_latest_credit_card_complaint()
+    print("Reading complaint from llm_input.json...")
+    complaint = jl.load_complaint_from_json()
 
     if complaint is None:
-        print("No credit card complaint found in the database queue.")
+        print("No credit card complaint found in llm_input.json.")
         return
 
-    print(f"Loaded complaint {complaint['complaint_id']} from database.")
+    print(f"Loaded complaint {complaint['complaint_id']} from JSON.")
     print(f"Issue: {complaint['complaint_type']}")
     print(f"Narrative: {complaint['narrative'][:70]}...")
     print()

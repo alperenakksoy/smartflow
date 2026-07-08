@@ -1,0 +1,22 @@
+{
+  "complaint_id": "WEB-12345",
+  "narrative": "I dont recognise the two transactions in my credit card spending, I want to block my card. My card was skimmed and there are multiple unauthorized charges over 2000 dollars.",
+  "llm_output": {
+    "product": "Credit card",
+    "product_confidence": 0.9998,
+    "issue": "Problem with a purchase shown on your statement",
+    "issue_confidence": 0.9994,
+    "amount": "$X",
+    "debt_status": "not_paid",
+    "workplace_contact": false,
+    "legal_threat": false,
+    "creditor_name": "unknown",
+    "dispute_raised": true,
+    "communication_channel": "unknown",
+    "ner_confidence": 0.75,
+    "priority": "STANDARD",
+    "compliance_flags": ["DISPUTE_RIGHTS_APPLICABLE"],
+    "combined_confidence": 0.9621,
+    "decision": "AUTO_PROCESS"
+  }
+}
