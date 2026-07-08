@@ -1,0 +1,14 @@
+{
+    "timestamp": "2026-07-01 23:42:54",
+    "complaint_id": "COMP_000016",
+    "customer_id": "CUST_E2E_001",
+    "fraud_score": 100,
+    "decision": "Fraud Confirmed",
+    "resolution_action": "PERMANENTLY_BLOCK_CARD_AND_ISSUE_REPLACEMENT",
+    "card_status": "CARD_BLOCKED_REPLACEMENT_ISSUED",
+    "output_files_created": [
+        "investigation_summary.txt",
+        "customer_notification.txt",
+        "audit_log.json"
+    ]
+}

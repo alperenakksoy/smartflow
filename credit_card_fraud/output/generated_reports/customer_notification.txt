@@ -1,0 +1,16 @@
+
+CUSTOMER NOTIFICATION
+
+Dear Customer,
+
+Your credit card fraud complaint has been reviewed.
+
+Complaint ID: COMP_000016
+Decision: Fraud Confirmed
+Resolution: PERMANENTLY_BLOCK_CARD_AND_ISSUE_REPLACEMENT
+
+If a refund or replacement card was required, the related request has been
+processed in the bank system.
+
+Kind regards,
+SmartFlow Bank Fraud Team

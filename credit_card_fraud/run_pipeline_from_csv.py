@@ -175,20 +175,32 @@ def process_complaint(complaint):
 def main():
     db.setup_database()
 
-    # Parse simple command line args
     limit = 1
+    index = None
+
     if "--all" in sys.argv:
         limit = None
     elif "--limit" in sys.argv:
         idx = sys.argv.index("--limit")
         limit = int(sys.argv[idx + 1])
+    elif "--index" in sys.argv:
+        idx = sys.argv.index("--index")
+        index = int(sys.argv[idx + 1])
 
-    # Load and filter: only credit card complaints
     print("Loading complaints from group_A.csv...")
     cl.print_summary()
     print()
 
-    complaints = cl.load_credit_card_complaints(limit=limit)
+    all_complaints = cl.load_credit_card_complaints(limit=None)
+
+    if index is not None:
+        if index >= len(all_complaints):
+            print(f"Index {index} out of range - only {len(all_complaints)} complaints.")
+            return
+        complaints = [all_complaints[index]]
+    else:
+        complaints = all_complaints[:limit] if limit else all_complaints
+
     print(f"Processing {len(complaints)} credit card complaint(s)...\n")
 
     results = []
@@ -197,7 +209,6 @@ def main():
         results.append(result)
         print()
 
-    # Summary
     print("=" * 60)
     print("PIPELINE SUMMARY")
     print("=" * 60)

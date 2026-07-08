@@ -1,0 +1,18 @@
+
+INVESTIGATION SUMMARY
+
+Generated at: 2026-07-01 23:42:54
+
+Complaint ID: COMP_000016
+Customer ID: CUST_E2E_001
+Total Amount: 2000.0
+Fraud Score: 100
+Decision: Fraud Confirmed
+Resolution Action: PERMANENTLY_BLOCK_CARD_AND_ISSUE_REPLACEMENT
+Card Status: CARD_BLOCKED_REPLACEMENT_ISSUED
+
+Summary:
+The fraud complaint was processed automatically by the RPA workflow.
+The workflow evaluated transaction indicators, card status, location risk,
+merchant risk, and fraud score. The final result was recorded and used
+to update the simulated bank systems.

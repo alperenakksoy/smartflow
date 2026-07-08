@@ -1,7 +1,0 @@
-﻿data/*.db
-data/complaint_counter.txt
-output/case_result*.json
-output/generated_reports/
-__pycache__/
-*.pyc
-logs/
