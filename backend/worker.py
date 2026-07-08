@@ -79,6 +79,7 @@ def route_classified(batch_size: int = 5) -> int:
         try:
             import json
             llm_output = json.loads(row["llm_output"])
+            llm_output["narrative"] = row.get("narrative", "")   # ← ADD THIS LINE
             rpa_result = _route_one(complaint_id, llm_output)
             db.update_status(complaint_id, "COMPLETE", rpa_result=rpa_result)
             logger.info(

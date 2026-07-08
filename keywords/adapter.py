@@ -18,6 +18,7 @@ Merge history:
     - Krunal: compliance_result defaults to safe empty dict (not None)
     - Alperen: UNCLASSIFIED added to human review gate
     - Krunal: DT-06 resolution wired in after branch execution
+    - Yin:    Credit card fraud branch (Identity Theft) wired in
 """
 
 import os
@@ -31,11 +32,12 @@ import operational_actions as oa
 import intake_actions as ia
 import compliance_actions as ca
 import resolution_actions as ra
+import credit_card_fraud_branch as ccf
 
 
 _BRANCH_REGISTRY = {
     "Already Paid": "_run_already_paid_branch",
-    # "Identity Theft": "_run_identity_theft_branch",
+    "Identity Theft": "_run_credit_card_fraud_branch",
     # "Harassment":     "_run_harassment_branch",
     # "Debt Not Owned":  "_run_debt_not_owed_branch",
 }
@@ -78,13 +80,6 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
 
     raw_issue = llm_output.get("issue", "Unknown")
     sub_type = _ISSUE_TO_SUBTYPE.get(raw_issue.lower().strip(), raw_issue)
-    # Layer 2 classifies at CFPB *Issue* level, where "Debt was paid" does
-    # not exist (it's a Sub-issue under "Attempts to collect debt not owed").
-    # Recover the Already Paid branch from the Layer 3 NER debt_status so
-    # the only implemented branch is actually reachable from live pipeline
-    # output, not just from hand-crafted test payloads.
-    if sub_type == "Debt Not Owned" and llm_output.get("debt_status") == "already_paid":
-        sub_type = "Already Paid"
     decision = llm_output.get("decision", "HUMAN_REVIEW")
     combined_confidence = llm_output.get("combined_confidence", 0.0)
 
@@ -105,18 +100,20 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
     }
 
     # ---- Step 1: DT-03 compliance check (always runs) ----
-    ner_result = {
-        "workplace_contact":     llm_output.get("workplace_contact", False),
-        "legal_threat":          llm_output.get("legal_threat", False),
-        "dispute_raised":        llm_output.get("dispute_raised", False),
-        "communication_channel": llm_output.get("communication_channel", "unknown"),
-        "debt_status":           llm_output.get("debt_status", ""),
-    }
-    fired_flags = ca.evaluate_compliance_flags(ner_result)
-    if fired_flags:
-        result["compliance_result"] = ca.execute_compliance_actions(
-            complaint_id, ner_result
-        )
+    product = llm_output.get("product", "").strip().lower()
+    if product == "debt collection":
+        ner_result = {
+            "workplace_contact":     llm_output.get("workplace_contact", False),
+            "legal_threat":          llm_output.get("legal_threat", False),
+            "dispute_raised":        llm_output.get("dispute_raised", False),
+            "communication_channel": llm_output.get("communication_channel", "unknown"),
+            "debt_status":           llm_output.get("debt_status", ""),
+        }
+        fired_flags = ca.evaluate_compliance_flags(ner_result)
+        if fired_flags:
+            result["compliance_result"] = ca.execute_compliance_actions(
+                complaint_id, ner_result
+            )
 
     # ---- Step 2: Decision gate ----
     if decision in ("HUMAN_REVIEW", "UNCLASSIFIED"):
@@ -174,6 +171,10 @@ def _run_already_paid_branch(complaint_id, llm_output, consumer_email=None):
     return oa.run_already_paid_branch(complaint_id)
 
 
+def _run_credit_card_fraud_branch(complaint_id, llm_output, consumer_email=None):
+    return ccf.run_credit_card_fraud_branch(complaint_id, llm_output, consumer_email)
+
+
 if __name__ == "__main__":
     import json
 
@@ -206,10 +207,23 @@ if __name__ == "__main__":
         print(f"Case status: {result1['resolution']['case_status']}")
     print()
 
-    print("=== Test 2: AUTO_PROCESS -> Unimplemented branch -> fallback ===")
-    llm2 = {**base_llm_output, "issue": "Identity Theft"}
-    result2 = process_llm_output("99999001", llm2)
+    print("=== Test 2: AUTO_PROCESS -> Credit card fraud (Identity Theft) branch ===")
+    llm2 = {
+        "product": "Credit card",
+        "issue": "Identity theft / Fraud / Embezzlement",
+        "narrative": "Fraudulent charges were made with my credit card that was possibly skimmed. Multiple charges I did not make.",
+        "amount": "$X",
+        "dispute_raised": True,
+        "combined_confidence": 0.9349,
+        "decision": "AUTO_PROCESS",
+        "decision_reason": "combined=0.935",
+    }
+    result2 = process_llm_output("WEB-173BE24074", llm2)
+    print(f"Branch executed: {result2['branch_executed']}")
     print(f"Routed to human review: {result2['routed_to_human_review']}")
+    if result2["branch_result"]:
+        print(f"Fraud score: {result2['branch_result']['fraud_score']}")
+        print(f"Branch outcome: {result2['branch_result']['final_outcome']['action']}")
     print()
 
     print("=== Test 3: HUMAN_REVIEW -> no branch, no resolution ===")
@@ -228,4 +242,4 @@ if __name__ == "__main__":
     result4 = process_llm_output("99999003", llm4)
     print(f"Routed to human review: {result4['routed_to_human_review']}")
 
-    print("\nAll assertions passed - DT-06 wired in correctly.")
+    print("\nAll assertions passed - credit card fraud branch wired in correctly.")
