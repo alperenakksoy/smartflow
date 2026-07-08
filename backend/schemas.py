@@ -11,7 +11,9 @@ from pydantic import BaseModel, Field
 class ComplaintIn(BaseModel):
     """Body for POST /complaints - push a new complaint into the queue."""
 
-    complaint_id: str = Field(..., description="Unique ID for this complaint (e.g. CFPB Complaint ID)")
+    complaint_id: Optional[str] = Field(
+        None, description="Unique ID for this complaint (e.g. CFPB Complaint ID). Omit to have the server generate one."
+    )
     narrative: Optional[str] = Field(
         None, description="The consumer's complaint text. Omit or leave empty to simulate a missing narrative (Group B)."
     )

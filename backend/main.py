@@ -27,6 +27,7 @@ import logging
 import os
 import subprocess
 import sys
+import uuid
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -127,10 +128,11 @@ def submit_complaint(payload: ComplaintIn):
     (every WORKER_POLL_INTERVAL seconds).
     """
     narrative = payload.narrative or ""
-    inserted = db.enqueue_complaint(payload.complaint_id, narrative, source="api")
+    complaint_id = payload.complaint_id or f"WEB-{uuid.uuid4().hex[:10].upper()}"
+    inserted = db.enqueue_complaint(complaint_id, narrative, source="api")
     if not inserted:
-        raise HTTPException(status_code=409, detail=f"complaint_id '{payload.complaint_id}' already queued")
-    row = db.get_one(payload.complaint_id)
+        raise HTTPException(status_code=409, detail=f"complaint_id '{complaint_id}' already queued")
+    row = db.get_one(complaint_id)
     return _row_to_out(row)
 
 
@@ -169,3 +171,13 @@ def csv_poll_once():
     """Manually trigger one CSV scan right now instead of waiting for the timer."""
     added = csv_poller.poll_once(CSV_POLL_BATCH_SIZE)
     return {"enqueued": added}
+
+
+# ---------------------------------------------------------------------------
+# Frontend: single-page complaint portal (submit + track) served at /app
+# ---------------------------------------------------------------------------
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+
+_FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
+if os.path.isdir(_FRONTEND_DIR):
+    app.mount("/app", StaticFiles(directory=_FRONTEND_DIR, html=True), name="frontend")

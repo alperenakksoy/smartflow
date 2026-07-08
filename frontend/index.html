@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartFlow — File a Complaint</title>
+<style>
+  :root{
+    --ink:#15232c;
+    --ink-soft:#5c6b73;
+    --paper:#eef1ee;
+    --panel:#ffffff;
+    --rule:#d6dcda;
+    --rule-strong:#b7c1be;
+    --teal:#0f6e63;
+    --teal-deep:#0a4e46;
+    --teal-wash:#e2eeec;
+    --amber:#a3690f;
+    --amber-wash:#f6ecdb;
+    --brick:#9c3f36;
+    --brick-wash:#f6e4e1;
+    --serif:"Iowan Old Style","Source Serif 4","Palatino Linotype",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    background-image:radial-gradient(circle at 1px 1px, rgba(21,35,44,0.05) 1px, transparent 0);
+    background-size:22px 22px;
+    min-height:100vh;
+    line-height:1.55;
+    font-size:15.5px;
+  }
+  .masthead{border-bottom:1px solid var(--rule-strong);background:var(--panel)}
+  .masthead-inner{max-width:760px;margin:0 auto;padding:34px 24px 26px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--teal-deep);
+    text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{font-family:var(--serif);font-weight:600;font-size:33px;letter-spacing:-.01em;margin:0 0 8px}
+  .lede{color:var(--ink-soft);font-size:15px;max-width:52ch;margin:0}
+  main{max-width:760px;margin:0 auto;padding:30px 24px 70px}
+  .panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;margin-bottom:22px}
+  .panel-head{padding:22px 26px 4px}
+  .panel-head .step-no{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.08em}
+  .panel-head h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:2px 0 6px}
+  .panel-head p{color:var(--ink-soft);font-size:13.5px;margin:0 0 6px}
+  .panel-body{padding:6px 26px 26px}
+  label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);margin:18px 0 7px}
+  input,textarea{width:100%;padding:12px 13px;border:1px solid var(--rule-strong);border-radius:2px;
+    font:inherit;background:#fdfdfc;color:var(--ink)}
+  input::placeholder,textarea::placeholder{color:#9aa6ab}
+  input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  textarea{min-height:150px;resize:vertical;font-size:15px;line-height:1.6}
+  .btn{font:inherit;font-weight:600;font-size:14px;border:1px solid transparent;border-radius:2px;
+    cursor:pointer;padding:12px 22px;letter-spacing:.01em}
+  .btn-file{background:var(--teal);color:#fff}
+  .btn-file:hover{background:var(--teal-deep)}
+  .btn-file:disabled{background:#a9bdb9;cursor:default}
+  .btn-plain{background:var(--panel);border-color:var(--rule-strong);color:var(--ink)}
+  .btn-plain:hover{border-color:var(--teal);color:var(--teal-deep)}
+  .actions{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .actions .note{color:var(--ink-soft);font-size:12.5px}
+  .lookup-row{display:flex;gap:10px}
+  .lookup-row input{flex:1}
+  .alert{border-left:3px solid var(--brick);background:var(--brick-wash);color:#6f2d26;
+    font-size:13.5px;padding:11px 14px;margin-top:14px;display:none;border-radius:0 2px 2px 0}
+  .stub{position:relative;border:1px solid var(--rule-strong);border-radius:3px;
+    background:linear-gradient(180deg,#fbfbfa,var(--panel));
+    padding:20px 26px;margin-bottom:2px;
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}
+  .stub::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:0;
+    border-bottom:1px dashed var(--rule-strong)}
+  .stub .field-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-soft);
+    text-transform:uppercase;margin-bottom:5px}
+  .stub .case-no{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:.02em;color:var(--teal-deep)}
+  .status-flag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 11px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .status-flag.warn{background:var(--amber-wash);color:var(--amber)}
+  .status-flag.ok{background:var(--teal-wash);color:var(--teal-deep)}
+  .status-flag.err{background:var(--brick-wash);color:var(--brick)}
+  .keep-note{font-size:12.5px;padding:12px 26px;border-bottom:1px dashed var(--rule-strong);
+    background:var(--teal-wash);color:var(--teal-deep)}
+  .rail{padding:26px 26px 6px}
+  .step{position:relative;padding-left:34px;padding-bottom:26px}
+  .step:last-child{padding-bottom:4px}
+  .step::before{content:"";position:absolute;left:8px;top:20px;bottom:-6px;width:1px;background:var(--rule-strong)}
+  .step:last-child::before{display:none}
+  .step .dot{position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;
+    background:var(--panel);border:2px solid var(--rule-strong);z-index:1;transition:all .25s}
+  .step .name{font-weight:700;font-size:13.5px;letter-spacing:.01em;color:var(--ink-soft)}
+  .step .desc{font-size:12.5px;color:var(--ink-soft);margin-top:1px}
+  .step.done::before{background:var(--teal)}
+  .step.done .dot{background:var(--teal);border-color:var(--teal)}
+  .step.done .name{color:var(--ink)}
+  .step.active .dot{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-wash)}
+  .step.active .name{color:var(--amber)}
+  .step.failed .dot{background:var(--brick);border-color:var(--brick)}
+  .step.failed .name{color:var(--brick)}
+  @media (prefers-reduced-motion:no-preference){.step.active .dot{animation:pulse 1.4s ease-in-out infinite}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--amber-wash)}50%{box-shadow:0 0 0 6px transparent}}
+  .divider{height:1px;background:var(--rule);margin:0 26px}
+  .findings{padding:22px 26px 8px}
+  .findings h3{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+  .findings .chain-sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 16px}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:11px 18px;font-size:13.5px}
+  .kv dt{color:var(--ink-soft)}
+  .kv dd{font-weight:600;margin:0;overflow-wrap:anywhere}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .badge.ok{background:var(--teal-wash);color:var(--teal-deep)}
+  .badge.warn{background:var(--amber-wash);color:var(--amber)}
+  .badge.err{background:var(--brick-wash);color:var(--brick)}
+  .flags span{display:inline-block;background:var(--paper);border:1px solid var(--rule-strong);
+    border-radius:3px;padding:2px 8px;font-family:var(--mono);font-size:11.5px;margin:2px 6px 2px 0}
+  .conf-meter{height:6px;background:var(--paper);border-radius:4px;overflow:hidden;margin-top:5px;max-width:220px}
+  .conf-meter i{display:block;height:100%;background:var(--teal)}
+
+  .chain{border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .chain-item{display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid var(--rule);background:var(--panel)}
+  .chain-item:last-child{border-bottom:none}
+  .chain-item.skipped{background:var(--paper);opacity:.6}
+  .chain-no{font-family:var(--mono);font-size:11px;color:#fff;background:var(--teal);
+    width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;margin-top:1px;font-weight:700}
+  .chain-item.skipped .chain-no{background:var(--rule-strong);color:var(--ink-soft)}
+  .chain-body{flex:1;min-width:0}
+  .chain-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .chain-name{font-weight:700;font-size:13.5px}
+  .chain-result{font-family:var(--mono);font-size:12px;color:var(--teal-deep);font-weight:600}
+  .chain-item.skipped .chain-result{color:var(--ink-soft)}
+  .chain-detail{margin-top:6px;font-size:12.5px;color:var(--ink-soft)}
+  .chain-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;font-size:12.5px}
+  .chain-kv dt{color:var(--ink-soft);white-space:nowrap}
+  .chain-kv dd{margin:0;font-weight:600}
+  .mini-flags span{display:inline-block;background:var(--paper);border:1px solid var(--rule-strong);
+    border-radius:3px;padding:1px 7px;font-family:var(--mono);font-size:11px;margin:2px 5px 2px 0}
+  .mini-meter{height:5px;background:var(--paper);border-radius:3px;overflow:hidden;margin-top:4px;max-width:160px;display:inline-block;width:160px;vertical-align:middle}
+  .mini-meter i{display:block;height:100%;background:var(--teal)}
+
+  details{margin:6px 26px 20px;border-top:1px dashed var(--rule-strong);padding-top:12px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--ink-soft);font-weight:600;font-family:var(--mono);
+    letter-spacing:.03em;text-transform:uppercase}
+  pre{background:var(--ink);color:#b9d6cf;font-family:var(--mono);font-size:11.5px;padding:16px;
+    border-radius:3px;overflow:auto;margin-top:10px;max-height:300px}
+  .hidden{display:none !important}
+  footer{max-width:760px;margin:0 auto;padding:0 24px 40px;color:var(--ink-soft);font-size:12px}
+
+  /* ---------- mode tabs ---------- */
+  .tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--rule-strong)}
+  .tab{font:inherit;font-size:13px;font-weight:600;background:none;border:none;cursor:pointer;
+    color:var(--ink-soft);padding:9px 4px;margin-right:20px;border-bottom:2px solid transparent;
+    position:relative;top:1px}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--teal-deep);border-bottom-color:var(--teal)}
+
+  /* ---------- stat pills ---------- */
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap}
+  .stat-pill{flex:1;min-width:110px;border:1px solid var(--rule);border-radius:3px;padding:12px 14px;background:var(--paper)}
+  .stat-pill .n{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--teal-deep)}
+  .stat-pill .lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+
+  /* ---------- ledger table ---------- */
+  table.ledger{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+  table.ledger th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--rule-strong)}
+  table.ledger td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  table.ledger tr:last-child td{border-bottom:none}
+  table.ledger td.case-cell{font-family:var(--mono);font-size:12.5px}
+  table.ledger tr.clickable{cursor:pointer}
+  table.ledger tr.clickable:hover{background:var(--teal-wash)}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">SmartFlow Case Portal</div>
+    <h1>File a complaint</h1>
+    <p class="lede">Tell us what happened in your own words. Our system reads the full account — you don't need to pick a category.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="file">File &amp; track</button>
+      <button class="tab" data-tab="all">All complaints</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ FILE & TRACK MODE ============ -->
+  <div id="mode-file">
+
+  <section class="panel" id="submitCard">
+    <div class="panel-head">
+      <div class="step-no">STEP 1</div>
+      <h2>Describe what happened</h2>
+    </div>
+    <div class="panel-body">
+      <form id="form">
+        <label for="narr">Your account of events</label>
+        <textarea id="narr" placeholder="Example: A collection agency keeps calling my workplace about a $800 debt I already paid in March 2023. They threatened to sue me..."></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-file" id="submitBtn">File complaint</button>
+          <span class="note">You'll receive a case number to track progress right after.</span>
+        </div>
+        <p class="alert" id="formError"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="step-no">STEP 2</div>
+      <h2>Check a case</h2>
+      <p>Already filed? Enter your case number to see where things stand.</p>
+    </div>
+    <div class="panel-body">
+      <form id="lookupForm" class="lookup-row">
+        <input id="lookupId" placeholder="e.g. WEB-3F91A0C2E5" autocomplete="off">
+        <button type="submit" class="btn btn-plain">Check status</button>
+      </form>
+      <p class="alert" id="lookupError"></p>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="trackCard">
+
+    <div class="stub">
+      <div>
+        <div class="field-label">Case Number</div>
+        <div class="case-no" id="tId"></div>
+      </div>
+      <span class="status-flag warn" id="pollState">checking…</span>
+    </div>
+    <div class="keep-note" id="idNotice">Save this case number — use the "Check a case" box above to look it up again anytime.</div>
+
+    <div class="rail" id="pipeline">
+      <div class="step" data-s="PENDING"><span class="dot"></span><div class="name">Received</div><div class="desc">Your complaint is in the queue.</div></div>
+      <div class="step" data-s="CLASSIFYING"><span class="dot"></span><div class="name">Under review</div><div class="desc">Our system is reading the full account.</div></div>
+      <div class="step" data-s="CLASSIFIED"><span class="dot"></span><div class="name">Classified</div><div class="desc">The nature of the issue has been identified.</div></div>
+      <div class="step" data-s="COMPLETE"><span class="dot"></span><div class="name">Routed</div><div class="desc">A case has been opened with the right team.</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="findings" id="llmSteps"></div>
+    <div class="divider"></div>
+    <div class="findings" id="rpaSteps"></div>
+
+    <details id="rawWrap" class="hidden">
+      <summary>Full record</summary>
+      <pre id="raw"></pre>
+    </details>
+
+    <div class="panel-body" style="padding-top:0">
+      <div class="actions">
+        <button type="button" class="btn btn-plain" id="backBtn">File another complaint</button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ ALL COMPLAINTS MODE (staff view) ============ -->
+  <div id="mode-all" class="hidden">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Queue overview</h2>
+        <p>Live counts by processing stage.</p>
+      </div>
+      <div class="panel-body" style="padding-top:0">
+        <div class="stat-row" id="statRow"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2>Recent complaints</h2>
+          <p>Latest cases across all channels.</p>
+        </div>
+        <button type="button" class="btn btn-plain" id="refreshAll">Refresh</button>
+      </div>
+      <div class="panel-body" style="padding-top:0">
+        <div style="overflow-x:auto">
+          <table class="ledger" id="ledgerTable">
+            <thead>
+              <tr><th>Case #</th><th>Status</th><th>Category</th><th>Issue</th><th>Confidence</th><th>Filed</th></tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+        <p class="note" id="ledgerEmpty" style="margin-top:14px;display:none">No complaints yet.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+<footer>SmartFlow reads your complaint automatically — no wait on hold, no wrong department.</footer>
+
+<script>
+const API = "";
+const $ = id => document.getElementById(id);
+let pollTimer = null;
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("formError").style.display = "none";
+  $("submitBtn").disabled = true;
+  try {
+    const res = await fetch(API + "/complaints", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        narrative: $("narr").value.trim() || null
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(()=>({detail:res.statusText}));
+      throw new Error(err.detail || "Filing failed. Please try again.");
+    }
+    const data = await res.json();
+    $("form").reset();
+    startTracking(data.complaint_id);
+  } catch (err) {
+    $("formError").textContent = err.message;
+    $("formError").style.display = "block";
+  } finally {
+    $("submitBtn").disabled = false;
+  }
+};
+
+$("lookupForm").onsubmit = e => {
+  e.preventDefault();
+  $("lookupError").style.display = "none";
+  const id = $("lookupId").value.trim();
+  if (id) startTracking(id);
+};
+
+$("backBtn").onclick = () => {
+  clearInterval(pollTimer);
+  $("trackCard").classList.add("hidden");
+  $("submitCard").scrollIntoView({behavior:"smooth"});
+};
+
+function startTracking(id) {
+  clearInterval(pollTimer);
+  $("tId").textContent = id;
+  $("trackCard").classList.remove("hidden");
+  $("trackCard").scrollIntoView({behavior:"smooth"});
+  setPollState("checking…", "warn");
+  const tick = () => refresh(id);
+  tick();
+  pollTimer = setInterval(tick, 3000);
+}
+
+function setPollState(text, cls) {
+  const el = $("pollState");
+  el.textContent = text;
+  el.className = "status-flag " + cls;
+}
+
+const ORDER = ["PENDING","CLASSIFYING","CLASSIFIED","COMPLETE"];
+
+async function refresh(id) {
+  let data;
+  try {
+    const res = await fetch(API + "/complaints/" + encodeURIComponent(id));
+    if (res.status === 404) {
+      $("lookupError").textContent = "No case found with that number.";
+      $("lookupError").style.display = "block";
+      clearInterval(pollTimer);
+      $("trackCard").classList.add("hidden");
+      return;
+    }
+    data = await res.json();
+  } catch { return; }
+
+  renderPipeline(data.status);
+  renderDetails(data);
+
+  if (data.status === "COMPLETE") {
+    clearInterval(pollTimer);
+    setPollState("resolved", "ok");
+  } else if (data.status === "FAILED") {
+    clearInterval(pollTimer);
+    setPollState("needs attention", "err");
+  }
+}
+
+function renderPipeline(status) {
+  const idx = ORDER.indexOf(status);
+  document.querySelectorAll(".step").forEach((el,i) => {
+    el.className = "step";
+    if (status === "FAILED") { if (i===0) el.classList.add("failed"); return; }
+    if (i < idx || (status === "COMPLETE" && i <= idx)) el.classList.add("done");
+    else if (i === idx) el.classList.add(status === "COMPLETE" ? "done" : "active");
+  });
+}
+
+function esc(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML;}
+function pct(x){return x==null?null:Math.round(x*100);}
+
+function chainItem(no, name, done, resultLabel, detailHtml) {
+  return `<div class="chain-item ${done ? "" : "skipped"}">
+    <div class="chain-no">${done ? no : "–"}</div>
+    <div class="chain-body">
+      <div class="chain-top">
+        <span class="chain-name">${name}</span>
+        ${resultLabel ? `<span class="chain-result">${resultLabel}</span>` : ""}
+      </div>
+      ${detailHtml || ""}
+    </div>
+  </div>`;
+}
+
+function meter(confPct) {
+  return `<span class="mini-meter"><i style="width:${confPct}%"></i></span> ${confPct}%`;
+}
+
+function renderLlmChain(d) {
+  const llm = d.llm_output;
+  if (!llm) {
+    $("llmSteps").innerHTML = `<h3>AI classification</h3><p class="chain-sub">Waiting for the pipeline to process this complaint…</p>`;
+    return;
+  }
+  const p1 = pct(llm.product_confidence);
+  const p2 = pct(llm.issue_confidence);
+  const p3 = pct(llm.ner_confidence);
+  const p4 = pct(llm.combined_confidence);
+
+  const nerBits = [];
+  if (llm.amount) nerBits.push(["Amount", esc(llm.amount)]);
+  if (llm.debt_status && llm.debt_status !== "unknown") nerBits.push(["Debt status", esc(llm.debt_status)]);
+  if (llm.creditor_name) nerBits.push(["Creditor", esc(llm.creditor_name)]);
+  if (llm.communication_channel && llm.communication_channel !== "unknown") nerBits.push(["Channel", esc(llm.communication_channel)]);
+  nerBits.push(["Workplace contact", llm.workplace_contact ? "Yes" : "No"]);
+  nerBits.push(["Legal threat mentioned", llm.legal_threat ? "Yes" : "No"]);
+  nerBits.push(["Dispute raised", llm.dispute_raised ? "Yes" : "No"]);
+
+  const items = [
+    chainItem(1, "Product classification", true, esc(llm.product || "—"),
+      `<div class="chain-detail">${meter(p1)} confidence</div>`),
+    chainItem(2, "Issue classification", true, esc(llm.issue || "—"),
+      `<div class="chain-detail">${meter(p2)} confidence, scoped to ${esc(llm.product || "the identified product")}</div>`),
+    chainItem(3, "Named entity recognition", true, `${p3}% complete`,
+      `<dl class="chain-kv">${nerBits.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`),
+    chainItem(4, "Confidence gate", true, esc(llm.decision || "—"),
+      `<div class="chain-detail">${meter(p4)} combined confidence
+        ${Array.isArray(llm.compliance_flags) && llm.compliance_flags.length
+          ? `<div class="mini-flags" style="margin-top:6px">${llm.compliance_flags.map(f=>`<span>${esc(f)}</span>`).join("")}</div>` : ""}
+        ${llm.decision_reason ? `<div style="margin-top:6px;font-family:var(--mono);font-size:11.5px">${esc(llm.decision_reason)}</div>` : ""}
+      </div>`),
+  ];
+
+  $("llmSteps").innerHTML = `
+    <h3>AI classification</h3>
+    <p class="chain-sub">4-layer pipeline — product → issue → entities → confidence gate</p>
+    <div class="chain">${items.join("")}</div>`;
+}
+
+function renderRpaChain(d) {
+  const rpa = d.rpa_result;
+  if (!rpa) {
+    $("rpaSteps").innerHTML = `<h3>Automated processing</h3><p class="chain-sub">Waiting for routing…</p>`;
+    return;
+  }
+  const cr = rpa.compliance_result || {};
+  const firedFlags = cr.fired_flags || [];
+  const actions = cr.actions_executed || {};
+
+  function actionText(v) {
+    if (v == null) return "";
+    if (typeof v === "object") return Object.entries(v).map(([k,vv]) => `${k}: ${typeof vv==="object"?JSON.stringify(vv):vv}`).join(" · ");
+    return String(v);
+  }
+
+  const complianceDetail = firedFlags.length
+    ? `<div class="mini-flags">${firedFlags.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+       <dl class="chain-kv">${firedFlags.map(f => `<dt>${esc(f)}</dt><dd>${esc(actionText(actions[f]))}</dd>`).join("")}</dl>`
+    : `<div class="chain-detail">No compliance risks detected in this complaint.</div>`;
+
+  const items = [
+    chainItem(1, "Compliance check", true, firedFlags.length ? `${firedFlags.length} flag(s) fired` : "No flags", complianceDetail),
+    chainItem(2, "Decision routing", true, esc(rpa.decision || "—"),
+      `<div class="chain-detail">Sub-type: ${esc(rpa.sub_type || "—")} · Confidence: ${pct(rpa.combined_confidence)}%</div>`),
+  ];
+
+  // The adapter takes one of two paths from here: HUMAN_REVIEW never runs a
+  // workflow branch or DT-06 resolution at all (by design) — it stops at the
+  // review queue. AUTO_PROCESS runs a real branch, then DT-06 resolution.
+  if (rpa.routed_to_human_review) {
+    items.push(chainItem(3, "Routed to human review", true, "Queued for a case worker",
+      rpa.branch_result ? `<div class="chain-detail">${esc(typeof rpa.branch_result === "string" ? rpa.branch_result : JSON.stringify(rpa.branch_result))}</div>` : ""));
+  } else {
+    items.push(chainItem(3, "Workflow branch", !!rpa.branch_executed, rpa.branch_executed ? esc(rpa.branch_executed) : "Not executed",
+      rpa.branch_result ? `<div class="chain-detail">${esc(typeof rpa.branch_result === "string" ? rpa.branch_result : JSON.stringify(rpa.branch_result))}</div>` : ""));
+    items.push(chainItem(4, "Case resolution", !!rpa.resolution, rpa.resolution ? "Resolved" : "Pending",
+      rpa.resolution ? `<div class="chain-detail">${esc(typeof rpa.resolution === "string" ? rpa.resolution : JSON.stringify(rpa.resolution))}</div>` : ""));
+  }
+
+  $("rpaSteps").innerHTML = `
+    <h3>Automated processing (RPA)</h3>
+    <p class="chain-sub">Decision-table chain — compliance → routing → workflow → resolution</p>
+    <div class="chain">${items.join("")}</div>`;
+}
+
+function renderDetails(d) {
+  renderLlmChain(d);
+  renderRpaChain(d);
+  if (d.llm_output || d.rpa_result) {
+    $("rawWrap").classList.remove("hidden");
+    $("raw").textContent = JSON.stringify(d, null, 2);
+  }
+}
+
+/* ================= MODE TABS ================= */
+let allPollTimer = null;
+const STAT_ORDER = ["PENDING","CLASSIFYING","CLASSIFIED","COMPLETE","FAILED"];
+const STAT_LABEL = {PENDING:"Received",CLASSIFYING:"Under review",CLASSIFIED:"Classified",COMPLETE:"Routed",FAILED:"Failed"};
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => switchMode(btn.dataset.tab);
+});
+
+function switchMode(mode) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === mode));
+  $("mode-file").classList.toggle("hidden", mode !== "file");
+  $("mode-all").classList.toggle("hidden", mode !== "all");
+  clearInterval(allPollTimer);
+  if (mode === "all") {
+    refreshAllView();
+    allPollTimer = setInterval(refreshAllView, 5000);
+  }
+}
+
+$("refreshAll").onclick = refreshAllView;
+
+async function refreshAllView() {
+  try {
+    const [statsRes, listRes] = await Promise.all([
+      fetch(API + "/queue/stats"),
+      fetch(API + "/complaints?limit=50")
+    ]);
+    const stats = await statsRes.json();
+    const list = await listRes.json();
+    renderStats(stats);
+    renderLedger(list);
+  } catch { /* keep last known view on transient error */ }
+}
+
+function renderStats(stats) {
+  $("statRow").innerHTML = STAT_ORDER.map(s =>
+    `<div class="stat-pill"><div class="n">${stats[s] ?? 0}</div><div class="lbl">${STAT_LABEL[s]}</div></div>`
+  ).join("");
+}
+
+function renderLedger(list) {
+  $("ledgerEmpty").style.display = list.length ? "none" : "block";
+  $("ledgerBody").innerHTML = list.map(d => {
+    const llm = d.llm_output || {};
+    const badgeCls = d.status==="COMPLETE"?"ok":d.status==="FAILED"?"err":"warn";
+    const conf = pct(llm.combined_confidence);
+    return `<tr class="clickable" data-id="${esc(d.complaint_id)}">
+      <td class="case-cell">${esc(d.complaint_id)}</td>
+      <td><span class="badge ${badgeCls}">${esc(d.status)}</span></td>
+      <td>${esc(llm.product || "—")}</td>
+      <td>${esc(llm.issue || "—")}</td>
+      <td>${conf != null ? conf + "%" : "—"}</td>
+      <td>${esc((d.created_at||"").replace("T"," ").slice(0,16))}</td>
+    </tr>`;
+  }).join("");
+  $("ledgerBody").querySelectorAll("tr.clickable").forEach(tr => {
+    tr.onclick = () => { switchModeToFileAndTrack(tr.dataset.id); };
+  });
+}
+
+function switchModeToFileAndTrack(id) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === "file"));
+  $("mode-file").classList.remove("hidden");
+  $("mode-all").classList.add("hidden");
+  clearInterval(allPollTimer);
+  startTracking(id);
+}
+</script>
+</body>
+</html>
