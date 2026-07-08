@@ -2,9 +2,9 @@
 Library    SeleniumLibrary
 Library    OperatingSystem
 Library    Collections
+Library    ../keywords/file_url_keywords.py
 
 *** Variables ***
-${BANK_PORTAL_URL}    file:///C:/Users/yinmi/Credit%20card%20fraud%20Rpa/bank_portal.html
 ${RESULT_FILE}       output/case_result.json
 ${BROWSER}           Chrome
 
@@ -17,7 +17,8 @@ Update Bank Portal
     ${fraud_score}=     Get From Dictionary    ${case}    fraud_score
     ${decision}=        Get From Dictionary    ${case}    decision
 
-    Go To    ${BANK_PORTAL_URL}
+    ${bank_portal_url}=    Get Local File Url    ${CURDIR}/../bank_portal.html
+    Go To    ${bank_portal_url}
     Wait Until Page Contains Element    id=complaintId    10s
     Sleep    1.5s
 

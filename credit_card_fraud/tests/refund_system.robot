@@ -2,9 +2,9 @@
 Library    SeleniumLibrary
 Library    OperatingSystem
 Library    Collections
+Library    ../keywords/file_url_keywords.py
 
 *** Variables ***
-${REFUND_URL}     file:///C:/Users/yinmi/Credit%20card%20fraud%20Rpa/refund_system.html
 ${RESULT_FILE}    output/case_result.json
 ${BROWSER}        Chrome
 
@@ -18,7 +18,8 @@ Update Refund System
     ${amount}=          Get From Dictionary    ${case}    total_amount
     ${refund}=          Get From Dictionary    ${case}    refund_required
 
-    Go To    ${REFUND_URL}
+    ${refund_url}=    Get Local File Url    ${CURDIR}/../refund_system.html
+    Go To    ${refund_url}
     Wait Until Page Contains Element    id=complaintId    10s
 
     Input Text    id=complaintId     ${complaint_id}

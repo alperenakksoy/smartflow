@@ -277,15 +277,20 @@ def _send_resolution_notifications(complaint_id, result, consumer_email):
         f"No human interaction was required to reach this resolution."
     )
     for party in result["notifications"]:
-        eu.send_notification_email(
-            complaint_id=complaint_id,
-            notification_type=notification_type,
-            subject=subject,
-            body=body,
-            logical_recipient=party,
-            intended_recipient_email=consumer_email if party == "consumer" else None,
-        )
-        print(f"[DT-06] Notification sent -> {party}")
+        # Email config is optional (see .env.example) - a missing mailbox
+        # must not fail the whole resolution, matching compliance_actions.py.
+        try:
+            eu.send_notification_email(
+                complaint_id=complaint_id,
+                notification_type=notification_type,
+                subject=subject,
+                body=body,
+                logical_recipient=party,
+                intended_recipient_email=consumer_email if party == "consumer" else None,
+            )
+            print(f"[DT-06] Notification sent -> {party}")
+        except eu.EmailConfigError as exc:
+            print(f"[DT-06] Notification to {party} skipped (email not configured: {exc})")
 
 
 if __name__ == "__main__":

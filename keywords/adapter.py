@@ -78,6 +78,13 @@ def process_llm_output(complaint_id, llm_output, consumer_email=None):
 
     raw_issue = llm_output.get("issue", "Unknown")
     sub_type = _ISSUE_TO_SUBTYPE.get(raw_issue.lower().strip(), raw_issue)
+    # Layer 2 classifies at CFPB *Issue* level, where "Debt was paid" does
+    # not exist (it's a Sub-issue under "Attempts to collect debt not owed").
+    # Recover the Already Paid branch from the Layer 3 NER debt_status so
+    # the only implemented branch is actually reachable from live pipeline
+    # output, not just from hand-crafted test payloads.
+    if sub_type == "Debt Not Owned" and llm_output.get("debt_status") == "already_paid":
+        sub_type = "Already Paid"
     decision = llm_output.get("decision", "HUMAN_REVIEW")
     combined_confidence = llm_output.get("combined_confidence", 0.0)
 

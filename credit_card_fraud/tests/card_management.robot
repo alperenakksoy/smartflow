@@ -2,9 +2,9 @@
 Library    SeleniumLibrary
 Library    OperatingSystem
 Library    Collections
+Library    ../keywords/file_url_keywords.py
 
 *** Variables ***
-${CARD_URL}       file:///C:/Users/yinmi/Credit%20card%20fraud%20Rpa/card_management.html
 ${RESULT_FILE}    output/case_result.json
 ${BROWSER}        Chrome
 
@@ -18,7 +18,8 @@ Update Card Management
     ${block_card}=      Get From Dictionary    ${case}    block_card
     ${replacement}=     Get From Dictionary    ${case}    replacement_card
 
-    Go To    ${CARD_URL}
+    ${card_url}=    Get Local File Url    ${CURDIR}/../card_management.html
+    Go To    ${card_url}
     Wait Until Page Contains Element    id=customerId    10s
 
     Input Text    id=customerId    ${customer_id}

@@ -16,13 +16,13 @@ import os
 
 sys.path.insert(0, "resources")
 
-import complaint_loader as cl
-import intake_actions as ia
-import identification_actions as id_a
-import transaction_actions as ta
-import fraud_investigation_actions as fia
-import email_loop_actions as ela
-import db_utils as db
+from resources import complaint_loader as cl
+from resources import intake_actions as ia
+from resources import identification_actions as id_a
+from resources import transaction_actions as ta
+from resources import fraud_investigation_actions as fia
+from resources import email_loop_actions as ela
+from resources import db_utils as db
 
 
 def process_complaint(complaint):
