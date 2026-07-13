@@ -4,6 +4,7 @@ Library    ../keywords/identification_keywords.py
 Library    ../keywords/transaction_keywords.py
 Library    ../keywords/fraud_investigation_keywords.py
 Library    ../keywords/database_keywords.py
+Library    ../keywords/complaint_loader_keywords.py
 Library    ../output/case_result.py
 Library    Collections
 Library    String
@@ -13,10 +14,25 @@ Library    Process
 
 *** Keywords ***
 Run Fraud Decision Pipeline
-    ${id_result}=    Run Process    py    .\\scripts\\complaint_id_generator.py    stdout=True
-    ${complaint_id}=    Strip String    ${id_result.stdout}
+    [Documentation]    Runs the fraud decision pipeline for a REAL complaint
+    ...    pulled live from complaints_queue (the table the LLM
+    ...    classification layer writes to) instead of a hand-typed fixture.
+    ...    Pass ${complaint_id} to target one specific complaint; leave it
+    ...    empty to use the latest credit card complaint in the queue.
+    [Arguments]    ${complaint_id}=${EMPTY}
 
-    ${customer_id}=    Set Variable    CUST_E2E_001
+    IF    "${complaint_id}" == "${EMPTY}"
+        ${complaint}=    Load Latest Credit Card Complaint
+    ELSE
+        ${complaint}=    Load Credit Card Complaint By Id    ${complaint_id}
+    END
+
+    ${complaint_id}=    Set Variable    ${complaint}[complaint_id]
+    ${customer_id}=    Set Variable    ${complaint}[consumer_id]
+    # Card number is not part of the LLM output - it is collected from the
+    # consumer via the completeness email loop in the live pipeline; here
+    # we simulate that reply the same way the downstream doc/transaction
+    # steps below simulate consumer replies.
     ${card_number}=    Set Variable    4111000011110001
 
     ${customer_intake}=    Create Dictionary
@@ -24,8 +40,8 @@ Run Fraud Decision Pipeline
     ...    consumer_id=${customer_id}
     ...    account_number=${card_number}
     ...    card_number=${card_number}
-    ...    narrative=My card was stolen and used fraudulently at multiple locations
-    ...    complaint_type=fraud
+    ...    narrative=${complaint}[narrative]
+    ...    complaint_type=${complaint}[complaint_type]
 
     ${intake}=    Route Complaint    ${customer_intake}
     Should Be Equal    ${intake}[next_action]    PROCEED_TO_IDENTIFICATION
@@ -82,7 +98,7 @@ Run Fraud Decision Pipeline
     ${final_result}=    Create Dictionary
     ...    complaint_id=${complaint_id}
     ...    customer_id=${customer_id}
-    ...    card_number=${customer_intake}[card_number]
+    ...    card_number=${card_number}
     ...    fraud_score=${scoring}[fraud_score]
     ...    decision=Fraud Confirmed
     ...    resolution_action=${outcome}[resolution_action]

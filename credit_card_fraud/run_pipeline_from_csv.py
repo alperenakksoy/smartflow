@@ -1,23 +1,30 @@
 ﻿"""
 run_pipeline_from_csv.py
 =========================
-Runs the full credit card fraud workflow for complaints loaded from
-group_A.csv. Only Credit card complaints are processed - debt
+Runs the full credit card fraud workflow for a complaint that the LLM
+classification layer has already written to complaints_queue
+(case_management.db). Only Credit card complaints are processed - debt
 collection complaints are filtered out automatically.
 
 Usage:
-    py run_pipeline_from_csv.py            -> processes 1 complaint (demo)
-    py run_pipeline_from_csv.py --all      -> processes all credit card complaints
-    py run_pipeline_from_csv.py --limit 5  -> processes first 5
+    py run_pipeline_from_csv.py                     -> processes the latest
+                                                        credit card complaint
+                                                        in the live queue
+    py run_pipeline_from_csv.py --id WEB-AEC5634C8D  -> processes one specific
+                                                        complaint by id
+    py run_pipeline_from_csv.py --json path.json     -> manual/dev override:
+                                                        load from a static
+                                                        JSON file instead of
+                                                        the live queue
 """
 
+import argparse
 import sys
 import os
 
 sys.path.insert(0, "resources")
 
-#from resources import complaint_loader as cl
-#from resources import db_complaint_loader as dbl
+from resources import llm_complaint_loader as lcl
 from resources import json_complaint_loader as jl
 from resources import intake_actions as ia
 from resources import identification_actions as id_a
@@ -174,17 +181,45 @@ def process_complaint(complaint):
     }
 
 
+def load_complaint(args):
+    if args.json:
+        print(f"[manual override] Reading complaint from {args.json} ...")
+        complaint = jl.load_complaint_from_json(args.json)
+        if complaint is None:
+            print(f"No credit card complaint found in {args.json}.")
+        return complaint
+
+    if args.id:
+        print(f"Reading complaint {args.id} from complaints_queue ...")
+        complaint = lcl.load_one_by_id(args.id)
+        if complaint is None:
+            print(f"No credit card complaint found in complaints_queue "
+                  f"for id={args.id}.")
+        return complaint
+
+    print("Reading latest credit card complaint from complaints_queue ...")
+    complaint = lcl.load_latest_credit_card_complaint()
+    if complaint is None:
+        print("No credit card complaint available in complaints_queue yet.")
+    return complaint
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--id", help="Process one specific complaint_id "
+                                      "from the live complaints_queue.")
+    parser.add_argument("--json", help="Manual/dev override: load a "
+                                        "complaint from a static JSON file "
+                                        "instead of the live queue.")
+    args = parser.parse_args()
+
     db.setup_database()
 
-    print("Reading complaint from llm_input.json...")
-    complaint = jl.load_complaint_from_json()
-
+    complaint = load_complaint(args)
     if complaint is None:
-        print("No credit card complaint found in llm_input.json.")
         return
 
-    print(f"Loaded complaint {complaint['complaint_id']} from JSON.")
+    print(f"Loaded complaint {complaint['complaint_id']}.")
     print(f"Issue: {complaint['complaint_type']}")
     print(f"Narrative: {complaint['narrative'][:70]}...")
     print()

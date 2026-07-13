@@ -2,7 +2,8 @@
 pipeline_keywords.py
 ====================
 Robot Framework keyword library that runs the full credit card fraud
-pipeline for ONE complaint loaded from group_A.csv, then saves the
+pipeline for ONE complaint pulled live from the complaints_queue table
+(the real output of the LLM classification layer), then saves the
 result as case_result.json for the Selenium robots to read.
 
 This is the bridge between the Python decision/email logic and the
@@ -19,7 +20,7 @@ import json
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, THIS_DIR)
 
-import complaint_loader as cl
+import llm_complaint_loader as lcl
 import intake_actions as ia
 import identification_actions as id_a
 import transaction_actions as ta
@@ -39,11 +40,13 @@ class pipeline_keywords:
     case_result.json for the Selenium robots."""
 
     @keyword("Process One Credit Card Complaint")
-    def process_one_credit_card_complaint(self, index=0):
+    def process_one_credit_card_complaint(self, complaint_id=None):
         """
-        Loads credit card complaints from group_A.csv, processes the one
-        at the given index (default 0 = first) through the full workflow,
-        and writes case_result.json.
+        Loads a real credit card complaint written by the LLM pipeline
+        into complaints_queue - either the one matching complaint_id, or
+        (if complaint_id is not given) the latest credit card complaint
+        in the queue - then runs it through the full fraud workflow and
+        writes case_result.json.
 
         Returns a dict describing what happened, including whether the
         browser steps should run (only fraud cases that reach resolution
@@ -51,15 +54,21 @@ class pipeline_keywords:
         """
         db.setup_database()
 
-        complaints = cl.load_credit_card_complaints()
-        index = int(index)
-        if index >= len(complaints):
-            raise ValueError(
-                f"Index {index} out of range - only {len(complaints)} "
-                f"credit card complaints available."
-            )
+        if complaint_id:
+            complaint = lcl.load_one_by_id(complaint_id)
+            if complaint is None:
+                raise ValueError(
+                    f"No credit card complaint found in complaints_queue "
+                    f"for complaint_id={complaint_id!r}."
+                )
+        else:
+            complaint = lcl.load_latest_credit_card_complaint()
+            if complaint is None:
+                raise ValueError(
+                    "No credit card complaint available in complaints_queue. "
+                    "Run the poller / LLM pipeline first."
+                )
 
-        complaint = complaints[index]
         complaint_id = complaint["complaint_id"]
         customer_id = complaint["consumer_id"]
 

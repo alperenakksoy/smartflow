@@ -34,7 +34,7 @@ Sprint 7  Pre-filter removed (recall@k showed it hurts DC recall).
 Sprint 8  Descriptions added to prompt → issue accuracy 20-27% → 36.7%.
 Sprint 9  Hierarchical 2-stage for DC; flat with full descriptions for CC.
 """
-
+from __future__ import annotations
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))

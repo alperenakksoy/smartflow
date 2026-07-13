@@ -288,7 +288,7 @@
         <div style="overflow-x:auto">
           <table class="ledger" id="ledgerTable">
             <thead>
-              <tr><th>Case #</th><th>Status</th><th>Category</th><th>Issue</th><th>Confidence</th><th>Filed</th></tr>
+              <tr><th>Case #</th><th>Status</th><th>Category</th><th>Issue</th><th>Confidence</th><th>Outcome</th><th>Filed</th></tr>
             </thead>
             <tbody id="ledgerBody"></tbody>
           </table>
@@ -558,18 +558,45 @@ function renderStats(stats) {
   ).join("");
 }
 
+function outcomeBadge(d) {
+  // Mirrors the same fields renderRpaChain() reads for the detail chain,
+  // so the list badge and the detail panel can never disagree.
+  if (d.status === "FAILED") {
+    return { cls: "err", label: "Error", detail: esc(d.error_message || "") };
+  }
+  const rpa = d.rpa_result;
+  if (!rpa) {
+    return { cls: "warn", label: "Processing…", detail: "" };
+  }
+  if (rpa.routed_to_human_review) {
+    return { cls: "warn", label: "Human review", detail: esc(rpa.sub_type || "") };
+  }
+  if (rpa.resolution) {
+    const action = (typeof rpa.resolution === "object" && rpa.resolution.resolution_action)
+      || rpa.branch_result?.final_outcome?.action || "";
+    return { cls: "ok", label: "Auto-processed", detail: esc(action) };
+  }
+  if (rpa.branch_executed) {
+    // Branch ran but never reached DT-06 resolution - not actually done.
+    return { cls: "warn", label: "Auto-processed", detail: "Resolution pending" };
+  }
+  return { cls: "warn", label: "Auto-processed", detail: "No branch executed" };
+}
+
 function renderLedger(list) {
   $("ledgerEmpty").style.display = list.length ? "none" : "block";
   $("ledgerBody").innerHTML = list.map(d => {
     const llm = d.llm_output || {};
     const badgeCls = d.status==="COMPLETE"?"ok":d.status==="FAILED"?"err":"warn";
     const conf = pct(llm.combined_confidence);
+    const outcome = outcomeBadge(d);
     return `<tr class="clickable" data-id="${esc(d.complaint_id)}">
       <td class="case-cell">${esc(d.complaint_id)}</td>
       <td><span class="badge ${badgeCls}">${esc(d.status)}</span></td>
       <td>${esc(llm.product || "—")}</td>
       <td>${esc(llm.issue || "—")}</td>
       <td>${conf != null ? conf + "%" : "—"}</td>
+      <td><span class="badge ${outcome.cls}">${outcome.label}</span>${outcome.detail ? `<div class="chain-detail" style="margin-top:2px">${outcome.detail}</div>` : ""}</td>
       <td>${esc((d.created_at||"").replace("T"," ").slice(0,16))}</td>
     </tr>`;
   }).join("");

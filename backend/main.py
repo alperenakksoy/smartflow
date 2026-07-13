@@ -52,9 +52,29 @@ CSV_POLL_ENABLED = os.getenv("CSV_POLL_ENABLED", "true").lower() == "true"
 
 
 def _ensure_db_initialized() -> None:
-    """Run setup_db.py once at startup so complaints_queue + case tables exist."""
+    """
+    Run setup_db.py once at startup so complaints_queue + case tables exist.
+
+    Also: (1) pin BACKEND_DB_PATH to this same file for the whole process,
+    so every module that reads it (credit_card_fraud/resources/db_utils.py,
+    llm_complaint_loader.py, ...) writes to the SAME database the worker
+    uses, even if the operator never exported BACKEND_DB_PATH by hand; and
+    (2) create the credit_card_fraud-specific tables (case_events,
+    fraud_investigation_cases, notifications_sent) that the automatic
+    fraud branch (keywords/credit_card_fraud_branch.py -> credit_card_fraud/
+    resources/fraud_investigation_actions.py) depends on - without this,
+    every AUTO_PROCESS credit-card-fraud complaint fails at route time with
+    "no such table: case_events" the first time the app runs.
+    """
     os.makedirs(os.path.dirname(db.DB_PATH), exist_ok=True)
+    os.environ.setdefault("BACKEND_DB_PATH", db.DB_PATH)
+
     subprocess.run([sys.executable, os.path.join(PROJECT_ROOT, "setup_db.py")], check=True)
+
+    sys.path.insert(0, os.path.join(PROJECT_ROOT, "credit_card_fraud", "resources"))
+    import db_utils as credit_card_fraud_db  # credit_card_fraud/resources/db_utils.py
+    credit_card_fraud_db.setup_database()
+
     logger.info("Database ready at %s", db.DB_PATH)
 
 

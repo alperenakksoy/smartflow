@@ -12,7 +12,15 @@ from datetime import datetime
 
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(THIS_DIR)
-DB_PATH = os.path.join(PROJECT_ROOT, "data", "case_management.db")
+# Honor BACKEND_DB_PATH so this module writes to the SAME database file as
+# backend/db.py and llm_complaint_loader.py - without this override, the
+# automatic worker path (keywords/credit_card_fraud_branch.py, which reuses
+# fraud_investigation_actions.py -> this module) would silently write to a
+# second, disconnected case_management.db under credit_card_fraud/data/.
+DB_PATH = os.getenv(
+    "BACKEND_DB_PATH",
+    os.path.join(PROJECT_ROOT, "data", "case_management.db"),
+)
 
 
 def setup_database():
@@ -25,7 +33,10 @@ def setup_database():
     cur = conn.cursor()
 
     cur.executescript("""
-        CREATE TABLE IF NOT EXISTS fraud_cases (
+        -- Named fraud_investigation_cases (not fraud_cases) to avoid
+        -- colliding with the differently-shaped fraud_cases table that
+        -- root setup_db.py creates in the same shared database.
+        CREATE TABLE IF NOT EXISTS fraud_investigation_cases (
             id              INTEGER PRIMARY KEY AUTOINCREMENT,
             complaint_id    TEXT NOT NULL,
             case_status     TEXT NOT NULL,
@@ -76,7 +87,7 @@ def create_fraud_case(complaint_id):
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO fraud_cases (complaint_id, case_status, created_at)
+        INSERT INTO fraud_investigation_cases (complaint_id, case_status, created_at)
         VALUES (?, 'OPEN', ?)
     """, (str(complaint_id), datetime.now().isoformat()))
     conn.commit()
@@ -107,7 +118,7 @@ def update_fraud_case(complaint_id, case_status=None, fraud_score=None, resoluti
     values.append(str(complaint_id))
 
     cur.execute(
-        f"UPDATE fraud_cases SET {', '.join(fields)} WHERE complaint_id = ?",
+        f"UPDATE fraud_investigation_cases SET {', '.join(fields)} WHERE complaint_id = ?",
         values
     )
     conn.commit()
